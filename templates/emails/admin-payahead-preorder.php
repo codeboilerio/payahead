@@ -10,6 +10,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- These are WooCommerce's own email template hooks.
+
 do_action( 'woocommerce_email_header', $email_heading, $email ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment
 echo '<p>' . esc_html( sprintf( /* translators: %s: customer name. */ __( 'You have a new pre-order from %s.', 'payahead' ), $order->get_formatted_billing_full_name() ) ) . '</p>';
 
