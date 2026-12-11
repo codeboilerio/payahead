@@ -22,7 +22,7 @@ abstract class Email_Base extends \WC_Email {
 		$this->template_base = PAYAHEAD_DIR . 'templates/';
 		$this->placeholders  = array_merge(
 			array(
-				'{order_date}'   => '',
+				'{order_date}'    => '',
 				'{order_number}'  => '',
 				'{parent_number}' => '',
 			),

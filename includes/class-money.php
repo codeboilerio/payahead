@@ -58,10 +58,12 @@ class Money {
 	 */
 	public static function split( $total, $count, $decimals = 2 ) {
 		$count = max( 1, (int) $count );
-		$total = self::round( $total, $decimals );
-		$part  = self::round( floor( $total / $count * pow( 10, $decimals ) ) / pow( 10, $decimals ), $decimals );
-		$parts = array_fill( 0, $count, $part );
-		$parts[ $count - 1 ] = self::round( $total - $part * ( $count - 1 ), $decimals );
+		$unit  = pow( 10, max( 0, (int) $decimals ) );
+		// Work in whole minor units (cents) so floating point never loses a cent.
+		$minor               = (int) round( (float) $total * $unit );
+		$part                = intdiv( $minor, $count );
+		$parts               = array_fill( 0, $count, (float) ( $part / $unit ) );
+		$parts[ $count - 1 ] = (float) ( ( $minor - $part * ( $count - 1 ) ) / $unit );
 		return $parts;
 	}
 
@@ -81,7 +83,7 @@ class Money {
 				return $w > 0;
 			}
 		);
-		$sum = array_sum( $weights );
+		$sum     = array_sum( $weights );
 		if ( $sum <= 0 ) {
 			return array();
 		}

@@ -132,7 +132,7 @@ class Cart {
 		if ( $choices ) {
 			// Read-only use of the posted choice on add to cart; WooCommerce has no nonce on this form.
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
-			$posted                   = isset( $_REQUEST['payahead_choice'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['payahead_choice'] ) ) : '';
+			$posted                  = isset( $_REQUEST['payahead_choice'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['payahead_choice'] ) ) : '';
 			$data['payahead_choice'] = isset( $choices[ $posted ] ) ? $posted : self::default_choice( $choices );
 		}
 		if ( Preorders::is_preorder( $product ) ) {

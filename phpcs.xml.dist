@@ -21,6 +21,17 @@
 	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
 		<severity>0</severity>
 	</rule>
+	<!-- WooCommerce's own capabilities. -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="edit_shop_orders"/>
+				<element value="edit_products"/>
+				<element value="manage_product_terms"/>
+				<element value="manage_woocommerce"/>
+			</property>
+		</properties>
+	</rule>
 	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
 		<exclude-pattern>/includes/*</exclude-pattern>
 	</rule>

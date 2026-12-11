@@ -44,11 +44,11 @@ class Emails {
 		require_once PAYAHEAD_DIR . 'includes/emails/class-email-payment-request.php';
 		require_once PAYAHEAD_DIR . 'includes/emails/class-email-payment-received.php';
 		require_once PAYAHEAD_DIR . 'includes/emails/class-email-payment-admin.php';
-		$emails['Payahead_Email_Preorder']        = new Emails\Email_Preorder();
-		$emails['Payahead_Email_Preorder_Admin']  = new Emails\Email_Preorder_Admin();
-		$emails['Payahead_Email_Released']        = new Emails\Email_Released();
-		$emails['Payahead_Email_Deposit']         = new Emails\Email_Deposit();
-		$emails['Payahead_Email_Payment_Request'] = new Emails\Email_Payment_Request();
+		$emails['Payahead_Email_Preorder']         = new Emails\Email_Preorder();
+		$emails['Payahead_Email_Preorder_Admin']   = new Emails\Email_Preorder_Admin();
+		$emails['Payahead_Email_Released']         = new Emails\Email_Released();
+		$emails['Payahead_Email_Deposit']          = new Emails\Email_Deposit();
+		$emails['Payahead_Email_Payment_Request']  = new Emails\Email_Payment_Request();
 		$emails['Payahead_Email_Payment_Received'] = new Emails\Email_Payment_Received();
 		$emails['Payahead_Email_Payment_Admin']    = new Emails\Email_Payment_Admin();
 		return $emails;
@@ -114,10 +114,10 @@ class Emails {
 	 * Send the customer a payment request.
 	 *
 	 * @param \WC_Order $child  Payment order.
-	 * @param \WC_Order $parent Original order.
+	 * @param \WC_Order $parent_order Original order.
 	 * @param array     $args   Arguments.
 	 */
-	public static function payment_request( $child, $parent, $args = array() ) {
+	public static function payment_request( $child, $parent_order, $args = array() ) {
 		$e = self::get( 'Payahead_Email_Payment_Request' );
 		if ( $e ) {
 			$e->trigger( $child->get_id(), $child );

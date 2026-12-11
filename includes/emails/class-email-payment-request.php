@@ -22,8 +22,8 @@ class Email_Payment_Request extends Email_Base {
 		$this->customer_email = true;
 		$this->title          = __( 'Balance payment request', 'payahead' );
 		$this->description    = __( 'Sent to the customer with a link to pay a balance or instalment.', 'payahead' );
-		$this->template_html  = 'emails/customer_payahead_payment_request.php';
-		$this->template_plain = 'emails/plain/customer_payahead_payment_request.php';
+		$this->template_html  = 'emails/customer-payahead-payment-request.php';
+		$this->template_plain = 'emails/plain/customer-payahead-payment-request.php';
 		parent::__construct();
 	}
 

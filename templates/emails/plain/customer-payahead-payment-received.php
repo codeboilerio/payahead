@@ -1,6 +1,8 @@
 <?php
 /**
- * customer_payahead_payment_received (plain text). Copy to yourtheme/woocommerce/emails/plain/customer_payahead_payment_received.php to change it.
+ * Email template: customer_payahead_payment_received (plain text).
+ *
+ * Copy to yourtheme/woocommerce/emails/plain/customer-payahead-payment-received.php to change it.
  *
  * @package Payahead
  * @var WC_Order      $order

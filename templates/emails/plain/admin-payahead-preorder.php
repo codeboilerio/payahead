@@ -1,6 +1,8 @@
 <?php
 /**
- * customer_payahead_deposit (plain text). Copy to yourtheme/woocommerce/emails/plain/customer_payahead_deposit.php to change it.
+ * Email template: admin_payahead_preorder (plain text).
+ *
+ * Copy to yourtheme/woocommerce/emails/plain/admin-payahead-preorder.php to change it.
  *
  * @package Payahead
  * @var WC_Order $order
@@ -11,8 +13,7 @@ defined( 'ABSPATH' ) || exit;
 echo "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n";
 echo esc_html( wp_strip_all_tags( $email_heading ) ) . "\n";
 echo "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n\n";
-echo esc_html( $order->get_billing_first_name() ? sprintf( /* translators: %s: first name. */ __( 'Hi %s,', 'payahead' ), $order->get_billing_first_name() ) : __( 'Hi,', 'payahead' ) ) . "\n\n";
-echo esc_html( __( 'We have received your deposit. The balance left on your order is shown below.', 'payahead' ) ) . "\n\n";
+echo esc_html( sprintf( /* translators: %s: customer name. */ __( 'You have a new pre-order from %s.', 'payahead' ), $order->get_formatted_billing_full_name() ) ) . "\n\n";
 
 do_action( 'woocommerce_email_order_details', $order, $sent_to_admin, $plain_text, $email ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment
 echo "\n----------------------------------------\n\n";

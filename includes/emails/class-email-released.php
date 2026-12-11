@@ -22,8 +22,8 @@ class Email_Released extends Email_Base {
 		$this->customer_email = true;
 		$this->title          = __( 'Pre-order available', 'payahead' );
 		$this->description    = __( 'Sent to the customer when the product they pre-ordered is released.', 'payahead' );
-		$this->template_html  = 'emails/customer_payahead_released.php';
-		$this->template_plain = 'emails/plain/customer_payahead_released.php';
+		$this->template_html  = 'emails/customer-payahead-released.php';
+		$this->template_plain = 'emails/plain/customer-payahead-released.php';
 		parent::__construct();
 	}
 

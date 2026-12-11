@@ -22,8 +22,8 @@ class Email_Deposit extends Email_Base {
 		$this->customer_email = true;
 		$this->title          = __( 'Deposit received', 'payahead' );
 		$this->description    = __( 'Sent to the customer when their deposit is paid and a balance is left.', 'payahead' );
-		$this->template_html  = 'emails/customer_payahead_deposit.php';
-		$this->template_plain = 'emails/plain/customer_payahead_deposit.php';
+		$this->template_html  = 'emails/customer-payahead-deposit.php';
+		$this->template_plain = 'emails/plain/customer-payahead-deposit.php';
 		parent::__construct();
 	}
 

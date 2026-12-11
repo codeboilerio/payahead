@@ -42,16 +42,16 @@ class Order_Admin {
 	/**
 	 * Action URL.
 	 *
-	 * @param string    $do    request or release.
+	 * @param string    $what  request or release.
 	 * @param \WC_Order $order Order.
 	 * @return string
 	 */
-	public static function action_url( $do, $order ) {
+	public static function action_url( $what, $order ) {
 		return wp_nonce_url(
 			add_query_arg(
 				array(
 					'action' => self::ACTION,
-					'do'     => $do,
+					'do'     => $what,
 					'order'  => $order->get_id(),
 				),
 				admin_url( 'admin-post.php' )

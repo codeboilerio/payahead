@@ -143,12 +143,12 @@ class Preorders {
 	/**
 	 * CSS class for the pre-order message.
 	 *
-	 * @param string      $class   Class.
+	 * @param string      $css_class Class.
 	 * @param \WC_Product $product Product.
 	 * @return string
 	 */
-	public static function availability_class( $class, $product ) {
-		return self::is_preorder( $product ) ? 'payahead-preorder' : $class;
+	public static function availability_class( $css_class, $product ) {
+		return self::is_preorder( $product ) ? 'payahead-preorder' : $css_class;
 	}
 
 	/**

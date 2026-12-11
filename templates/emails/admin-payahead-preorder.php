@@ -1,6 +1,8 @@
 <?php
 /**
- * admin_payahead_preorder (HTML). Copy to yourtheme/woocommerce/emails/admin_payahead_preorder.php to change it.
+ * Email template: admin_payahead_preorder (HTML).
+ *
+ * Copy to yourtheme/woocommerce/emails/admin-payahead-preorder.php to change it.
  *
  * @package Payahead
  * @var WC_Order $order

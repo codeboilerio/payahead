@@ -22,8 +22,8 @@ class Email_Preorder extends Email_Base {
 		$this->customer_email = true;
 		$this->title          = __( 'Pre-order confirmed', 'payahead' );
 		$this->description    = __( 'Sent to the customer when their pre-order is placed and paid (or reserved).', 'payahead' );
-		$this->template_html  = 'emails/customer_payahead_preorder.php';
-		$this->template_plain = 'emails/plain/customer_payahead_preorder.php';
+		$this->template_html  = 'emails/customer-payahead-preorder.php';
+		$this->template_plain = 'emails/plain/customer-payahead-preorder.php';
 		parent::__construct();
 	}
 

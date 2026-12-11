@@ -75,7 +75,7 @@ class Overview {
 				'post_type'      => array( 'product', 'product_variation' ),
 				'post_status'    => array( 'publish', 'private', 'draft', 'pending', 'future' ),
 				'fields'         => 'ids',
-				'posts_per_page' => 500,
+				'posts_per_page' => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Bounded: ids of pre-order products only.
 				'no_found_rows'  => true,
 				'meta_key'       => '_payahead_preorder', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value'     => 'yes', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
@@ -115,7 +115,7 @@ class Overview {
 					);
 				}
 				$out[ $id ]['orders'][ $order->get_id() ] = true;
-				$out[ $id ]['units']                    += (int) $item->get_quantity();
+				$out[ $id ]['units']                     += (int) $item->get_quantity();
 			}
 		}
 		return $out;

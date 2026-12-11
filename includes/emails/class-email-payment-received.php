@@ -22,8 +22,8 @@ class Email_Payment_Received extends Email_Base {
 		$this->customer_email = true;
 		$this->title          = __( 'Balance payment received', 'payahead' );
 		$this->description    = __( 'Sent to the customer when they pay a balance or instalment.', 'payahead' );
-		$this->template_html  = 'emails/customer_payahead_payment_received.php';
-		$this->template_plain = 'emails/plain/customer_payahead_payment_received.php';
+		$this->template_html  = 'emails/customer-payahead-payment-received.php';
+		$this->template_plain = 'emails/plain/customer-payahead-payment-received.php';
 		parent::__construct();
 	}
 

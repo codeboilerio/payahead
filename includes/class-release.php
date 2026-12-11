@@ -159,7 +159,8 @@ class Release {
 				}
 			}
 			++$page;
-		} while ( count( $orders ) === 100 );
+			$more = 100 === count( $orders );
+		} while ( $more );
 		return $out;
 	}
 
@@ -222,7 +223,7 @@ class Release {
 				'post_type'      => array( 'product', 'product_variation' ),
 				'post_status'    => 'any',
 				'fields'         => 'ids',
-				'posts_per_page' => 200,
+				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Bounded: ids of pre-order products only.
 				'no_found_rows'  => true,
 				// A small, indexed set: only products marked as pre-orders.
 				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query

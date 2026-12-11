@@ -22,8 +22,8 @@ class Email_Preorder_Admin extends Email_Base {
 		$this->customer_email = false;
 		$this->title          = __( 'New pre-order', 'payahead' );
 		$this->description    = __( 'Sent to the store when a pre-order is placed.', 'payahead' );
-		$this->template_html  = 'emails/admin_payahead_preorder.php';
-		$this->template_plain = 'emails/plain/admin_payahead_preorder.php';
+		$this->template_html  = 'emails/admin-payahead-preorder.php';
+		$this->template_plain = 'emails/plain/admin-payahead-preorder.php';
 		parent::__construct();
 		$this->recipient = $this->get_option( 'recipient', get_option( 'admin_email' ) );
 	}
