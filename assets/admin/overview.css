@@ -5,3 +5,4 @@
 .payahead-views a[aria-current="page"] { border-bottom-color: var(--cb-accent); }
 .payahead-views a:focus-visible { outline: none; box-shadow: var(--cb-ring); border-radius: 4px; }
 .payahead-wrap .cb-table form { margin: 0; }
+.payahead-views .cb-count-badge { font-weight: 500; color: var(--cb-text-3); font-variant-numeric: tabular-nums; }

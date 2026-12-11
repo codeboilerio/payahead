@@ -22,6 +22,11 @@ class Emails {
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'status_changed' ), 20, 4 );
 		add_action( 'payahead_order_released', array( __CLASS__, 'released' ) );
 		add_action( 'payahead_payment_order_created', array( __CLASS__, 'payment_request' ), 10, 3 );
+		add_action( 'payahead_payment_received', array( __CLASS__, 'payment_received' ) );
+		// A balance payment is not a new order and ships nothing: our own emails replace these.
+		foreach ( array( 'new_order', 'customer_processing_order', 'customer_completed_order', 'customer_on_hold_order' ) as $id ) {
+			add_filter( 'woocommerce_email_enabled_' . $id, array( __CLASS__, 'skip_payment_orders' ), 10, 2 );
+		}
 	}
 
 	/**
@@ -37,11 +42,15 @@ class Emails {
 		require_once PAYAHEAD_DIR . 'includes/emails/class-email-released.php';
 		require_once PAYAHEAD_DIR . 'includes/emails/class-email-deposit.php';
 		require_once PAYAHEAD_DIR . 'includes/emails/class-email-payment-request.php';
+		require_once PAYAHEAD_DIR . 'includes/emails/class-email-payment-received.php';
+		require_once PAYAHEAD_DIR . 'includes/emails/class-email-payment-admin.php';
 		$emails['Payahead_Email_Preorder']        = new Emails\Email_Preorder();
 		$emails['Payahead_Email_Preorder_Admin']  = new Emails\Email_Preorder_Admin();
 		$emails['Payahead_Email_Released']        = new Emails\Email_Released();
 		$emails['Payahead_Email_Deposit']         = new Emails\Email_Deposit();
 		$emails['Payahead_Email_Payment_Request'] = new Emails\Email_Payment_Request();
+		$emails['Payahead_Email_Payment_Received'] = new Emails\Email_Payment_Received();
+		$emails['Payahead_Email_Payment_Admin']    = new Emails\Email_Payment_Admin();
 		return $emails;
 	}
 
@@ -113,5 +122,30 @@ class Emails {
 		if ( $e ) {
 			$e->trigger( $child->get_id(), $child );
 		}
+	}
+
+	/**
+	 * Tell the customer and the store a balance payment came in.
+	 *
+	 * @param \WC_Order $child Payment order.
+	 */
+	public static function payment_received( $child ) {
+		foreach ( array( 'Payahead_Email_Payment_Received', 'Payahead_Email_Payment_Admin' ) as $key ) {
+			$e = self::get( $key );
+			if ( $e ) {
+				$e->trigger( $child->get_id(), $child );
+			}
+		}
+	}
+
+	/**
+	 * Turn WooCommerce's order emails off for balance payment orders.
+	 *
+	 * @param bool           $enabled Enabled.
+	 * @param \WC_Order|null $order   Order.
+	 * @return bool
+	 */
+	public static function skip_payment_orders( $enabled, $order = null ) {
+		return Orders::is_payment_order( $order ) ? false : $enabled;
 	}
 }

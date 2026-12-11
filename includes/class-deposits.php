@@ -139,8 +139,8 @@ class Deposits {
 	 */
 	public static function describe( array $rule ) {
 		if ( 'fixed' === $rule['type'] ) {
-			return wp_strip_all_tags( wc_price( $rule['amount'] ) );
+			return Money::text( $rule['amount'] );
 		}
-		return wc_format_decimal( $rule['amount'], '' ) . '%';
+		return wc_format_decimal( $rule['amount'], '', true ) . '%';
 	}
 }

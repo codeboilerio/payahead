@@ -23,7 +23,8 @@ abstract class Email_Base extends \WC_Email {
 		$this->placeholders  = array_merge(
 			array(
 				'{order_date}'   => '',
-				'{order_number}' => '',
+				'{order_number}'  => '',
+				'{parent_number}' => '',
 			),
 			$this->placeholders
 		);
@@ -43,6 +44,9 @@ abstract class Email_Base extends \WC_Email {
 			$this->object                         = $order;
 			$this->placeholders['{order_date}']   = wc_format_datetime( $order->get_date_created() );
 			$this->placeholders['{order_number}'] = $order->get_order_number();
+			// For a balance payment, the number of the order it pays toward.
+			$parent                                = \Payahead\Orders::parent_of( $order );
+			$this->placeholders['{parent_number}'] = $parent ? $parent->get_order_number() : $order->get_order_number();
 			if ( $this->customer_email ) {
 				$this->recipient = $order->get_billing_email();
 			}
@@ -62,6 +66,7 @@ abstract class Email_Base extends \WC_Email {
 	protected function args( $plain ) {
 		return array(
 			'order'              => $this->object,
+			'parent_order'       => \Payahead\Orders::parent_of( $this->object ),
 			'email_heading'      => $this->get_heading(),
 			'additional_content' => $this->get_additional_content(),
 			'sent_to_admin'      => ! $this->customer_email,

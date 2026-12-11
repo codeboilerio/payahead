@@ -148,7 +148,7 @@ class Preorders {
 	 * @return string
 	 */
 	public static function availability_class( $class, $product ) {
-		return self::is_preorder( $product ) ? 'in-stock payahead-preorder' : $class;
+		return self::is_preorder( $product ) ? 'payahead-preorder' : $class;
 	}
 
 	/**

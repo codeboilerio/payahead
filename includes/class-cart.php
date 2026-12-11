@@ -243,6 +243,9 @@ class Cart {
 			}
 			$c = $choices[ $choice ];
 			$product->set_price( $c['now'] );
+			// Show the amount due now as the item price, not as a sale against the full price.
+			$product->set_regular_price( $c['now'] );
+			$product->set_sale_price( '' );
 			$cart->cart_contents[ $key ]['payahead_choice'] = $choice;
 			$cart->cart_contents[ $key ]['payahead_full']   = $full;
 			$cart->cart_contents[ $key ]['payahead_now']    = (float) $c['now'];
@@ -290,8 +293,8 @@ class Cart {
 		}
 		if ( isset( $item['payahead_now'], $item['payahead_later'] ) && $item['payahead_later'] > 0 ) {
 			$qty    = isset( $item['quantity'] ) ? (int) $item['quantity'] : 1;
-			$now    = wp_strip_all_tags( wc_price( self::display_price( $item['data'], $item['payahead_now'], $qty ) ) );
-			$later  = wp_strip_all_tags( wc_price( self::display_price( $item['data'], $item['payahead_later'], $qty ) ) );
+			$now    = Money::text( self::display_price( $item['data'], $item['payahead_now'], $qty ) );
+			$later  = Money::text( self::display_price( $item['data'], $item['payahead_later'], $qty ) );
 			$data[] = array(
 				'key'   => __( 'Payment', 'payahead' ),
 				/* translators: 1: kind of payment, such as "Pay a deposit (25%)", 2: amount now, 3: amount later. */
@@ -377,7 +380,7 @@ class Cart {
 					/* translators: 1: kind of payment, 2: balance amount. */
 					__( '%1$s, balance %2$s', 'payahead' ),
 					$values['payahead_label'],
-					wp_strip_all_tags( wc_price( self::display_price( $product, $values['payahead_later'], $qty ), array( 'currency' => $order->get_currency() ) ) )
+					Money::text( self::display_price( $product, $values['payahead_later'], $qty ), array( 'currency' => $order->get_currency() ) )
 				),
 				true
 			);

@@ -174,8 +174,7 @@ class Release {
 		foreach ( self::orders_for( $product_id ) as $order ) {
 			foreach ( Orders::unreleased_lines( $order ) as $item ) {
 				if ( (int) $product_id === (int) $item->get_variation_id() || (int) $product_id === (int) $item->get_product_id() ) {
-					$item->update_meta_data( '_payahead_released', time() );
-					$item->save();
+					Orders::mark_released( $item );
 				}
 			}
 			$order = wc_get_order( $order->get_id() );
@@ -196,8 +195,7 @@ class Release {
 	public static function release_order( $order, $force = false ) {
 		if ( $force ) {
 			foreach ( Orders::unreleased_lines( $order ) as $item ) {
-				$item->update_meta_data( '_payahead_released', time() );
-				$item->save();
+				Orders::mark_released( $item );
 			}
 			$order = wc_get_order( $order->get_id() );
 		}

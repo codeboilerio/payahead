@@ -208,12 +208,12 @@ class Overview {
 		self::stat( __( 'Products on pre-order', 'payahead' ), number_format_i18n( count( $products ) ) );
 		self::stat( __( 'Orders waiting for release', 'payahead' ), number_format_i18n( count( $open ) ) );
 		self::stat( __( 'Units pre-ordered', 'payahead' ), number_format_i18n( $units ) );
-		self::stat( __( 'Balances left to collect', 'payahead' ), wp_strip_all_tags( wc_price( $owed ) ) );
+		self::stat( __( 'Balances left to collect', 'payahead' ), Money::text( $owed ) );
 		echo '</div>';
 
 		echo '<nav class="cb-tabs payahead-views" aria-label="' . esc_attr__( 'Views', 'payahead' ) . '">';
 		echo '<a href="' . esc_url( self::url() ) . '"' . ( 'preorders' === $view ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Pre-order products', 'payahead' ) . '</a>';
-		echo '<a href="' . esc_url( self::url( array( 'view' => 'balances' ) ) ) . '"' . ( 'balances' === $view ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Balances', 'payahead' ) . ' <span class="cb-count">' . esc_html( number_format_i18n( count( $balances ) ) ) . '</span></a>';
+		echo '<a href="' . esc_url( self::url( array( 'view' => 'balances' ) ) ) . '"' . ( 'balances' === $view ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Balances', 'payahead' ) . ' <span class="cb-count-badge">' . esc_html( number_format_i18n( count( $balances ) ) ) . '</span></a>';
 		echo '</nav>';
 
 		if ( 'preorders' === $view ) {

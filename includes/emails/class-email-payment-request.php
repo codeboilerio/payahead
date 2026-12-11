@@ -33,7 +33,7 @@ class Email_Payment_Request extends Email_Base {
 	 * @return string
 	 */
 	public function get_default_subject() {
-		return __( 'Payment due for your {site_title} order', 'payahead' );
+		return __( 'Payment due for your {site_title} order #{parent_number}', 'payahead' );
 	}
 
 	/**

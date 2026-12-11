@@ -111,4 +111,15 @@ class Money {
 	public static function is_zero( $amount, $decimals = 2 ) {
 		return abs( (float) $amount ) < 0.5 / pow( 10, max( 0, (int) $decimals ) );
 	}
+
+	/**
+	 * A price as plain text (no HTML, no entities), for order item meta, notes and plain emails.
+	 *
+	 * @param float $amount Amount.
+	 * @param array $args   Arguments for wc_price().
+	 * @return string
+	 */
+	public static function text( $amount, $args = array() ) {
+		return html_entity_decode( wp_strip_all_tags( wc_price( $amount, $args ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+	}
 }

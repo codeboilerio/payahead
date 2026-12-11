@@ -52,7 +52,7 @@ class Email_Preorder_Admin extends Email_Base {
 	 * @return string
 	 */
 	public function get_default_additional_content() {
-		return __( '', 'payahead' );
+		return '';
 	}
 
 	/**

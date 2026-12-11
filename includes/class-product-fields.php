@@ -280,16 +280,9 @@ class Product_Fields {
 			return;
 		}
 		echo '<div class="payahead-variation" style="clear:both;border-top:1px solid #eee;padding-top:8px">';
-		woocommerce_wp_checkbox(
-			array(
-				'id'            => "_payahead_preorder_{$loop}",
-				'name'          => "_payahead_preorder[{$loop}]",
-				'label'         => __( 'Pre-order', 'payahead' ),
-				'description'   => __( 'Take orders before this variation is in stock.', 'payahead' ),
-				'value'         => 'yes' === $v->get_meta( '_payahead_preorder' ) ? 'yes' : 'no',
-				'wrapper_class' => 'form-row form-row-full',
-			)
-		);
+		// WooCommerce's own variation checkboxes (Enabled, Virtual) wrap the box in its label; match them.
+		echo '<p class="form-row form-row-full"><label><input type="checkbox" class="checkbox" name="' . esc_attr( "_payahead_preorder[{$loop}]" ) . '" value="yes"' . checked( 'yes', $v->get_meta( '_payahead_preorder' ), false ) . '> ' . esc_html__( 'Pre-order', 'payahead' ) . '</label>';
+		echo '<span class="description" style="display:block;margin-top:2px">' . esc_html__( 'Take orders before this variation is in stock.', 'payahead' ) . '</span></p>';
 		woocommerce_wp_text_input(
 			array(
 				'id'                => "_payahead_release_{$loop}",

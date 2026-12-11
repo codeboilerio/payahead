@@ -115,7 +115,7 @@ class Balance {
 				/* translators: 1: payment order number, 2: amount. */
 				__( 'Payahead: payment request #%1$s created for %2$s.', 'payahead' ),
 				$child->get_order_number(),
-				wp_strip_all_tags( wc_price( $child->get_total(), array( 'currency' => $child->get_currency() ) ) )
+				Money::text( $child->get_total(), array( 'currency' => $child->get_currency() ) )
 			)
 		);
 		$parent->save();
@@ -163,7 +163,7 @@ class Balance {
 				/* translators: 1: payment order number, 2: amount. */
 				__( 'Payahead: payment #%1$s of %2$s received.', 'payahead' ),
 				$child->get_order_number(),
-				wp_strip_all_tags( wc_price( $child->get_total(), array( 'currency' => $child->get_currency() ) ) )
+				Money::text( $child->get_total(), array( 'currency' => $child->get_currency() ) )
 			)
 		);
 		if ( Orders::remaining_ex( $parent ) <= 0 && $parent->has_status( Statuses::PARTIAL ) ) {
