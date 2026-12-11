@@ -128,7 +128,7 @@ class Product_Fields {
 				'label'             => __( 'Release date', 'payahead' ),
 				'type'              => 'datetime-local',
 				'value'             => self::to_local( absint( $p->get_meta( '_payahead_release' ) ) ),
-				'desc_tip'          => true,
+				'desc_tip'          => false,
 				/* translators: %s: time zone name. */
 				'description'       => sprintf( __( 'Leave empty for "when available": you release it yourself. Time zone: %s.', 'payahead' ), wp_timezone_string() ),
 				'custom_attributes' => array( 'step' => '60' ),
