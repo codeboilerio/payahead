@@ -81,8 +81,11 @@ class Frontend {
 			return sprintf( __( '%s now', 'payahead' ), $now );
 		}
 		$later = wc_price( wc_get_price_to_display( $product, array( 'price' => $c['later'] ) ) );
-		/* translators: 1: amount now, 2: amount later. */
-		$text = sprintf( __( '%1$s now, %2$s later', 'payahead' ), $now, $later );
+		$text  = $c['now'] > 0
+			/* translators: 1: amount now, 2: amount later. */
+			? sprintf( __( '%1$s now, %2$s later', 'payahead' ), $now, $later )
+			/* translators: %s: amount later. */
+			: sprintf( __( 'nothing to pay now, %s later', 'payahead' ), $later );
 		if ( ! empty( $c['note'] ) ) {
 			$text .= ' <span class="payahead-choice-note">' . esc_html( $c['note'] ) . '</span>';
 		}
