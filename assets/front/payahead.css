@@ -1,0 +1,15 @@
+/* Payahead product page. Colours come from the theme (currentColor); no fixed palette. */
+.payahead-slot { width: 100%; margin: 0 0 1em; }
+.payahead-slot:empty { display: none; }
+.payahead-choices { border: 0; margin: 0; padding: 0; min-width: 0; }
+.payahead-choices legend { font-weight: 600; margin: 0 0 .5em; padding: 0; }
+.payahead-choice { display: flex; gap: .65em; align-items: flex-start; padding: .7em .85em; margin: 0 0 .5em; border: 1px solid rgba(127, 127, 127, .45); border-radius: 6px; cursor: pointer; line-height: 1.35; }
+.payahead-choice:has(input:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.payahead-choice input { margin: .2em 0 0; flex: none; width: 1.1em; height: 1.1em; }
+.payahead-choice input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.payahead-choice-text { display: flex; flex-direction: column; gap: .15em; }
+.payahead-choice-label { font-weight: 600; }
+.payahead-choice-amounts { opacity: .85; font-size: .95em; }
+.payahead-choice-note { display: block; font-size: .9em; }
+.payahead-single { margin: 0 0 1em; }
+.stock.payahead-preorder { font-weight: 600; }

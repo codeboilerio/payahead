@@ -1,0 +1,7 @@
+/* Payahead overview screen. Link-based views styled like the kit's tabs (the kit draws tabs for role="tab" buttons). */
+.payahead-wrap .cb { margin-top: 16px; max-width: 1200px; }
+.payahead-views a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--cb-tap); font: 600 var(--cb-fs-body)/1 var(--cb-font); color: var(--cb-text-3); text-decoration: none; border-bottom: 2px solid transparent; }
+.payahead-views a:hover, .payahead-views a[aria-current="page"] { color: var(--cb-text); }
+.payahead-views a[aria-current="page"] { border-bottom-color: var(--cb-accent); }
+.payahead-views a:focus-visible { outline: none; box-shadow: var(--cb-ring); border-radius: 4px; }
+.payahead-wrap .cb-table form { margin: 0; }
