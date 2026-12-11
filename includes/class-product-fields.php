@@ -96,9 +96,9 @@ class Product_Fields {
 	 */
 	private static function deposit_options() {
 		return array(
-			'inherit' => __( 'Use the category or store setting', 'payahead' ),
-			'yes'     => __( 'Yes, take a deposit on this product', 'payahead' ),
-			'no'      => __( 'No deposit on this product', 'payahead' ),
+			'inherit' => __( 'Category or store setting', 'payahead' ),
+			'yes'     => __( 'Take a deposit', 'payahead' ),
+			'no'      => __( 'No deposit', 'payahead' ),
 		);
 	}
 
@@ -225,8 +225,8 @@ class Product_Fields {
 				'id'      => '_payahead_deposit_mode',
 				'label'   => __( 'Pay in full', 'payahead' ),
 				'options' => array(
-					'choice' => __( 'Customer chooses deposit or full payment', 'payahead' ),
-					'forced' => __( 'Always take a deposit', 'payahead' ),
+					'choice' => __( 'Allowed, customer chooses', 'payahead' ),
+					'forced' => __( 'Not allowed, deposit only', 'payahead' ),
 				),
 				'value'   => 'forced' === $v['mode'] ? 'forced' : 'choice',
 			)
