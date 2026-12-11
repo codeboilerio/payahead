@@ -297,8 +297,11 @@ class Cart {
 			$later  = Money::text( self::display_price( $item['data'], $item['payahead_later'], $qty ) );
 			$data[] = array(
 				'key'   => __( 'Payment', 'payahead' ),
-				/* translators: 1: kind of payment, such as "Pay a deposit (25%)", 2: amount now, 3: amount later. */
-				'value' => sprintf( __( '%1$s: %2$s now, %3$s later', 'payahead' ), $item['payahead_label'], $now, $later ),
+				'value' => $item['payahead_now'] > 0
+					/* translators: 1: kind of payment, such as "Pay a deposit (25%)", 2: amount now, 3: amount later. */
+					? sprintf( __( '%1$s: %2$s now, %3$s later', 'payahead' ), $item['payahead_label'], $now, $later )
+					/* translators: 1: kind of payment, such as "Pay on release", 2: amount later. */
+					: sprintf( __( '%1$s: nothing to pay now, %2$s later', 'payahead' ), $item['payahead_label'], $later ),
 			);
 		}
 		return $data;
