@@ -60,7 +60,7 @@ class Settings {
 			array(
 				'title' => __( 'Pre-orders', 'payahead' ),
 				'type'  => 'title',
-				'desc'  => __( 'Turn pre-orders on for a product in its Product data box, on the "Pre-order & deposit" tab (or per variation). These are the defaults it uses.', 'payahead' ),
+				'desc'  => __( 'Turn pre-orders on for a product in its Product data box, on the “Pre-order & deposit” tab (or per variation). These are the defaults it uses.', 'payahead' ),
 				'id'    => 'payahead_preorders',
 			),
 			array(

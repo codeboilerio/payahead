@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin fields: the "Pre-order & deposit" product data tab, variation fields, and deposit fields on product
+ * Admin fields: the “Pre-order & deposit” product data tab, variation fields, and deposit fields on product
  * categories.
  *
  * @package Payahead
@@ -130,7 +130,7 @@ class Product_Fields {
 				'value'             => self::to_local( absint( $p->get_meta( '_payahead_release' ) ) ),
 				'desc_tip'          => false,
 				/* translators: %s: time zone name. */
-				'description'       => sprintf( __( 'Leave empty for "when available": you release it yourself. Time zone: %s.', 'payahead' ), wp_timezone_string() ),
+				'description'       => sprintf( __( 'Leave empty for “when available”: you release it yourself. Time zone: %s.', 'payahead' ), wp_timezone_string() ),
 				'custom_attributes' => array( 'step' => '60' ),
 			)
 		);
@@ -217,7 +217,7 @@ class Product_Fields {
 					'step' => 'any',
 				),
 				'desc_tip'          => true,
-				'description'       => __( 'Percentage (for example 25) or an amount per item. Only used when Deposit is "Yes".', 'payahead' ),
+				'description'       => __( 'Percentage (for example 25) or an amount per item. Only used when Deposit is “Take a deposit”.', 'payahead' ),
 			)
 		);
 		woocommerce_wp_select(

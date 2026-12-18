@@ -1,6 +1,6 @@
 <?php
 /**
- * Order screen: a "Pre-order & deposit" box with release dates, balance, payment requests, and two actions:
+ * Order screen: a “Pre-order & deposit” box with release dates, balance, payment requests, and two actions:
  * request the balance and release a pre-order now.
  *
  * @package Payahead

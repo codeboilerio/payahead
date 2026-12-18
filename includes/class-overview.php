@@ -243,7 +243,7 @@ class Overview {
 	private static function preorders_table( array $products, array $waiting ) {
 		if ( ! $products ) {
 			echo '<div class="cb-card"><div class="cb-empty"><h2 class="cb-h2">' . esc_html__( 'No products on pre-order', 'payahead' ) . '</h2>';
-			echo '<p>' . esc_html__( 'Open a product, go to the "Pre-order & deposit" tab in Product data, and tick Pre-order. For a variable product, tick it on the variation.', 'payahead' ) . '</p>';
+			echo '<p>' . esc_html__( 'Open a product, go to the “Pre-order & deposit” tab in Product data, and tick Pre-order. For a variable product, tick it on the variation.', 'payahead' ) . '</p>';
 			echo '<div class="cb-row"><a class="cb-btn" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Go to products', 'payahead' ) . '</a></div></div></div>';
 			return;
 		}
