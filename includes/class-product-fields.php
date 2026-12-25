@@ -55,7 +55,7 @@ class Product_Fields {
 		if ( ! $screen || 'product' !== $screen->id ) {
 			return;
 		}
-		echo '<style>#woocommerce-product-data ul.wc-tabs li.payahead_options a::before{content:"\f508"}#payahead_product_data .payahead-note{padding:0 12px;color:#50575e}</style>';
+		echo '<style>#woocommerce-product-data ul.wc-tabs li.payahead_options a::before{content:"\f508"}</style>';
 	}
 
 	/**
@@ -103,7 +103,7 @@ class Product_Fields {
 	}
 
 	/**
-	 * The panel.
+	 * The panel. WooCommerce owns the outer .panel div and its tab script; our fields sit in a .cb box inside it.
 	 */
 	public static function panel() {
 		global $product_object;
@@ -111,30 +111,30 @@ class Product_Fields {
 		if ( ! $p ) {
 			return;
 		}
-		echo '<div id="payahead_product_data" class="panel woocommerce_options_panel hidden">';
+		echo '<div id="payahead_product_data" class="panel woocommerce_options_panel hidden"><div class="cb payahead-box" data-theme="light">';
 
-		echo '<div class="options_group show_if_simple">';
-		woocommerce_wp_checkbox(
+		echo '<section class="options_group show_if_simple payahead-group" aria-labelledby="payahead-pre-h"><h3 class="cb-h3" id="payahead-pre-h">' . esc_html__( 'Pre-order', 'payahead' ) . '</h3>';
+		Kit::toggle(
 			array(
-				'id'          => '_payahead_preorder',
-				'label'       => __( 'Pre-order', 'payahead' ),
-				'description' => __( 'Take orders before this product is in stock.', 'payahead' ),
-				'value'       => 'yes' === $p->get_meta( '_payahead_preorder' ) ? 'yes' : 'no',
+				'id'      => '_payahead_preorder',
+				'label'   => __( 'Take pre-orders', 'payahead' ),
+				'hint'    => __( 'Take orders before this product is in stock.', 'payahead' ),
+				'checked' => 'yes' === $p->get_meta( '_payahead_preorder' ),
 			)
 		);
-		woocommerce_wp_text_input(
+		echo '<div class="payahead-grid">';
+		Kit::input(
 			array(
-				'id'                => '_payahead_release',
-				'label'             => __( 'Release date', 'payahead' ),
-				'type'              => 'datetime-local',
-				'value'             => self::to_local( absint( $p->get_meta( '_payahead_release' ) ) ),
-				'desc_tip'          => false,
+				'id'    => '_payahead_release',
+				'label' => __( 'Release date', 'payahead' ),
+				'type'  => 'datetime-local',
+				'value' => self::to_local( absint( $p->get_meta( '_payahead_release' ) ) ),
 				/* translators: %s: time zone name. */
-				'description'       => sprintf( __( 'Leave empty for “when available”: you release it yourself. Time zone: %s.', 'payahead' ), wp_timezone_string() ),
-				'custom_attributes' => array( 'step' => '60' ),
+				'hint'  => sprintf( __( 'Leave empty for “when available”: you release it yourself. Time zone: %s.', 'payahead' ), wp_timezone_string() ),
+				'attrs' => array( 'step' => '60' ),
 			)
 		);
-		woocommerce_wp_text_input(
+		Kit::input(
 			array(
 				'id'          => '_payahead_button_text',
 				'label'       => __( 'Button text', 'payahead' ),
@@ -142,28 +142,28 @@ class Product_Fields {
 				'placeholder' => Preorders::label( new \WC_Product_Simple() ),
 			)
 		);
-		woocommerce_wp_text_input(
+		Kit::input(
 			array(
 				'id'          => '_payahead_message',
 				'label'       => __( 'Message', 'payahead' ),
 				'value'       => $p->get_meta( '_payahead_message' ),
 				'placeholder' => __( 'Store default', 'payahead' ),
-				'desc_tip'    => true,
-				'description' => __( 'Shown in place of the stock text. {date} is replaced with the release date.', 'payahead' ),
+				'hint'        => __( 'Shown in place of the stock text. {date} is replaced with the release date.', 'payahead' ),
+				'class'       => 'payahead-wide',
 			)
 		);
 		/**
-		 * Fires at the end of the pre-order fields of a simple product.
+		 * Fires at the end of the pre-order fields of a simple product, inside their two-column grid.
 		 *
 		 * @param \WC_Product $p Product.
 		 */
 		do_action( 'payahead_product_preorder_fields', $p );
-		echo '</div>';
+		echo '</div></section>';
 
-		echo '<div class="options_group show_if_variable"><p class="payahead-note">' . esc_html__( 'Variable product: turn pre-orders on per variation, in each variation\'s settings on the Variations tab.', 'payahead' ) . '</p></div>';
+		echo '<div class="options_group show_if_variable payahead-group"><div class="cb-alert"><div class="cb-alert__body">' . esc_html__( 'Variable product: turn pre-orders on per variation, in each variation\'s settings on the Variations tab.', 'payahead' ) . '</div></div></div>';
 
-		echo '<div class="options_group">';
-		woocommerce_wp_select(
+		echo '<section class="options_group payahead-group" aria-labelledby="payahead-dep-h"><h3 class="cb-h3" id="payahead-dep-h">' . esc_html__( 'Deposit', 'payahead' ) . '</h3><div class="payahead-grid">';
+		Kit::select(
 			array(
 				'id'      => '_payahead_deposit',
 				'label'   => __( 'Deposit', 'payahead' ),
@@ -179,14 +179,14 @@ class Product_Fields {
 			)
 		);
 		/**
-		 * Fires at the end of the deposit fields of a product.
+		 * Fires at the end of the deposit fields of a product, inside their two-column grid.
 		 *
 		 * @param \WC_Product $p Product.
 		 */
 		do_action( 'payahead_product_deposit_fields', $p );
-		echo '</div>';
+		echo '</div></section>';
 
-		echo '</div>';
+		echo '</div></div>';
 	}
 
 	/**
@@ -195,7 +195,7 @@ class Product_Fields {
 	 * @param array $v Values.
 	 */
 	private static function deposit_detail_fields( array $v ) {
-		woocommerce_wp_select(
+		Kit::select(
 			array(
 				'id'      => '_payahead_deposit_type',
 				'label'   => __( 'Deposit type', 'payahead' ),
@@ -206,21 +206,21 @@ class Product_Fields {
 				'value'   => 'fixed' === $v['type'] ? 'fixed' : 'percent',
 			)
 		);
-		woocommerce_wp_text_input(
+		Kit::input(
 			array(
-				'id'                => '_payahead_deposit_amount',
-				'label'             => __( 'Deposit amount', 'payahead' ),
-				'type'              => 'number',
-				'value'             => '' !== (string) $v['amount'] ? wc_format_localized_decimal( $v['amount'] ) : '',
-				'custom_attributes' => array(
+				'id'    => '_payahead_deposit_amount',
+				'label' => __( 'Deposit amount', 'payahead' ),
+				'type'  => 'number',
+				'value' => '' !== (string) $v['amount'] ? wc_format_localized_decimal( $v['amount'] ) : '',
+				'attrs' => array(
 					'min'  => '0',
 					'step' => 'any',
 				),
-				'desc_tip'          => true,
-				'description'       => __( 'Percentage (for example 25) or an amount per item. Only used when Deposit is “Take a deposit”.', 'payahead' ),
+				'hint'  => __( 'Percentage (for example 25) or an amount per item. Only used when Deposit is “Take a deposit”.', 'payahead' ),
+				'class' => 'payahead-wide',
 			)
 		);
-		woocommerce_wp_select(
+		Kit::select(
 			array(
 				'id'      => '_payahead_deposit_mode',
 				'label'   => __( 'Pay in full', 'payahead' ),
@@ -279,41 +279,48 @@ class Product_Fields {
 		if ( ! $v ) {
 			return;
 		}
-		echo '<div class="payahead-variation" style="clear:both;border-top:1px solid #eee;padding-top:8px">';
-		// WooCommerce's own variation checkboxes (Enabled, Virtual) wrap the box in its label; match them.
-		echo '<p class="form-row form-row-full"><label><input type="checkbox" class="checkbox" name="' . esc_attr( "_payahead_preorder[{$loop}]" ) . '" value="yes"' . checked( 'yes', $v->get_meta( '_payahead_preorder' ), false ) . '> ' . esc_html__( 'Pre-order', 'payahead' ) . '</label>';
-		echo '<span class="description" style="display:block;margin-top:2px">' . esc_html__( 'Take orders before this variation is in stock.', 'payahead' ) . '</span></p>';
-		woocommerce_wp_text_input(
+		// Our box inside WooCommerce's variation panel. Names keep the [loop] index WooCommerce posts.
+		echo '<div class="cb payahead-box payahead-variation" data-theme="light">';
+		Kit::toggle(
 			array(
-				'id'                => "_payahead_release_{$loop}",
-				'name'              => "_payahead_release[{$loop}]",
-				'label'             => __( 'Pre-order release date (empty: when available)', 'payahead' ),
-				'type'              => 'datetime-local',
-				'value'             => self::to_local( absint( $v->get_meta( '_payahead_release' ) ) ),
-				'wrapper_class'     => 'form-row form-row-first',
-				'custom_attributes' => array( 'step' => '60' ),
+				'id'      => "_payahead_preorder_{$loop}",
+				'name'    => "_payahead_preorder[{$loop}]",
+				'label'   => __( 'Pre-order', 'payahead' ),
+				'hint'    => __( 'Take orders before this variation is in stock.', 'payahead' ),
+				'checked' => 'yes' === $v->get_meta( '_payahead_preorder' ),
 			)
 		);
-		woocommerce_wp_text_input(
+		echo '<div class="payahead-grid">';
+		Kit::input(
 			array(
-				'id'            => "_payahead_button_text_{$loop}",
-				'name'          => "_payahead_button_text[{$loop}]",
-				'label'         => __( 'Pre-order button text', 'payahead' ),
-				'value'         => $v->get_meta( '_payahead_button_text' ),
-				'placeholder'   => Preorders::label( new \WC_Product_Simple() ),
-				'wrapper_class' => 'form-row form-row-last',
+				'id'    => "_payahead_release_{$loop}",
+				'name'  => "_payahead_release[{$loop}]",
+				'label' => __( 'Pre-order release date (empty: when available)', 'payahead' ),
+				'type'  => 'datetime-local',
+				'value' => self::to_local( absint( $v->get_meta( '_payahead_release' ) ) ),
+				'attrs' => array( 'step' => '60' ),
 			)
 		);
-		woocommerce_wp_text_input(
+		Kit::input(
 			array(
-				'id'            => "_payahead_message_{$loop}",
-				'name'          => "_payahead_message[{$loop}]",
-				'label'         => __( 'Pre-order message ({date} = release date)', 'payahead' ),
-				'value'         => $v->get_meta( '_payahead_message' ),
-				'placeholder'   => __( 'Store default', 'payahead' ),
-				'wrapper_class' => 'form-row form-row-full',
+				'id'          => "_payahead_button_text_{$loop}",
+				'name'        => "_payahead_button_text[{$loop}]",
+				'label'       => __( 'Pre-order button text', 'payahead' ),
+				'value'       => $v->get_meta( '_payahead_button_text' ),
+				'placeholder' => Preorders::label( new \WC_Product_Simple() ),
 			)
 		);
+		Kit::input(
+			array(
+				'id'          => "_payahead_message_{$loop}",
+				'name'        => "_payahead_message[{$loop}]",
+				'label'       => __( 'Pre-order message ({date} = release date)', 'payahead' ),
+				'value'       => $v->get_meta( '_payahead_message' ),
+				'placeholder' => __( 'Store default', 'payahead' ),
+				'class'       => 'payahead-wide',
+			)
+		);
+		echo '</div>';
 		/**
 		 * Fires at the end of a variation's pre-order fields.
 		 *
@@ -355,7 +362,7 @@ class Product_Fields {
 	 */
 	public static function category_add() {
 		wp_nonce_field( 'payahead_category', 'payahead_category_nonce' );
-		echo '<div class="form-field"><label for="payahead-cat-deposit">' . esc_html__( 'Deposit', 'payahead' ) . '</label>';
+		echo '<div class="form-field payahead-cat-field">';
 		self::category_inputs( array() );
 		echo '</div>';
 	}
@@ -366,7 +373,7 @@ class Product_Fields {
 	 * @param \WP_Term $term Term.
 	 */
 	public static function category_edit( $term ) {
-		echo '<tr class="form-field"><th scope="row"><label for="payahead-cat-deposit">' . esc_html__( 'Deposit', 'payahead' ) . '</label></th><td>';
+		echo '<tr class="form-field payahead-cat-field"><th scope="row">' . esc_html__( 'Deposit', 'payahead' ) . '</th><td>';
 		wp_nonce_field( 'payahead_category', 'payahead_category_nonce' );
 		self::category_inputs(
 			array(
@@ -380,7 +387,7 @@ class Product_Fields {
 	}
 
 	/**
-	 * The category inputs.
+	 * The category inputs, in our own kit box.
 	 *
 	 * @param array $v Values.
 	 */
@@ -394,19 +401,61 @@ class Product_Fields {
 				'mode'    => 'choice',
 			)
 		);
-		echo '<select id="payahead-cat-deposit" name="payahead_cat[enabled]">';
-		foreach ( array(
-			'inherit' => __( 'Use the store setting', 'payahead' ),
-			'yes'     => __( 'Yes, take a deposit on products in this category', 'payahead' ),
-			'no'      => __( 'No deposit in this category', 'payahead' ),
-		) as $k => $label ) {
-			echo '<option value="' . esc_attr( $k ) . '"' . selected( $v['enabled'] ? $v['enabled'] : 'inherit', $k, false ) . '>' . esc_html( $label ) . '</option>';
-		}
-		echo '</select><p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">';
-		echo '<select name="payahead_cat[type]" aria-label="' . esc_attr__( 'Deposit type', 'payahead' ) . '"><option value="percent"' . selected( $v['type'], 'percent', false ) . '>' . esc_html__( 'Percentage', 'payahead' ) . '</option><option value="fixed"' . selected( $v['type'], 'fixed', false ) . '>' . esc_html__( 'Fixed amount per item', 'payahead' ) . '</option></select>';
-		echo '<input type="number" min="0" step="any" style="width:110px" name="payahead_cat[amount]" value="' . esc_attr( $v['amount'] ) . '" aria-label="' . esc_attr__( 'Deposit amount', 'payahead' ) . '" placeholder="' . esc_attr__( 'Amount', 'payahead' ) . '">';
-		echo '<select name="payahead_cat[mode]" aria-label="' . esc_attr__( 'Pay in full', 'payahead' ) . '"><option value="choice"' . selected( $v['mode'], 'choice', false ) . '>' . esc_html__( 'Customer chooses', 'payahead' ) . '</option><option value="forced"' . selected( $v['mode'], 'forced', false ) . '>' . esc_html__( 'Always a deposit', 'payahead' ) . '</option></select>';
-		echo '</p><p class="description">' . esc_html__( 'A product\'s own deposit setting wins over its category.', 'payahead' ) . '</p>';
+		echo '<div class="cb payahead-box payahead-cat" data-theme="light"><div class="payahead-grid">';
+		Kit::select(
+			array(
+				'id'      => 'payahead-cat-deposit',
+				'name'    => 'payahead_cat[enabled]',
+				'label'   => __( 'Deposit', 'payahead' ),
+				'options' => array(
+					'inherit' => __( 'Use the store setting', 'payahead' ),
+					'yes'     => __( 'Yes, take a deposit on products in this category', 'payahead' ),
+					'no'      => __( 'No deposit in this category', 'payahead' ),
+				),
+				'value'   => $v['enabled'] ? $v['enabled'] : 'inherit',
+				'hint'    => __( 'A product\'s own deposit setting wins over its category.', 'payahead' ),
+				'class'   => 'payahead-wide',
+			)
+		);
+		Kit::select(
+			array(
+				'id'      => 'payahead-cat-type',
+				'name'    => 'payahead_cat[type]',
+				'label'   => __( 'Deposit type', 'payahead' ),
+				'options' => array(
+					'percent' => __( 'Percentage', 'payahead' ),
+					'fixed'   => __( 'Fixed amount per item', 'payahead' ),
+				),
+				'value'   => $v['type'],
+			)
+		);
+		Kit::input(
+			array(
+				'id'          => 'payahead-cat-amount',
+				'name'        => 'payahead_cat[amount]',
+				'label'       => __( 'Deposit amount', 'payahead' ),
+				'type'        => 'number',
+				'value'       => $v['amount'],
+				'placeholder' => __( 'Amount', 'payahead' ),
+				'attrs'       => array(
+					'min'  => '0',
+					'step' => 'any',
+				),
+			)
+		);
+		Kit::select(
+			array(
+				'id'      => 'payahead-cat-mode',
+				'name'    => 'payahead_cat[mode]',
+				'label'   => __( 'Pay in full', 'payahead' ),
+				'options' => array(
+					'choice' => __( 'Customer chooses', 'payahead' ),
+					'forced' => __( 'Always a deposit', 'payahead' ),
+				),
+				'value'   => $v['mode'],
+			)
+		);
+		echo '</div></div>';
 	}
 
 	/**

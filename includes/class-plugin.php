@@ -52,6 +52,7 @@ class Plugin {
 		Release::init();
 		Emails::init();
 		Order_Admin::init();
+		Kit::init();
 		Overview::init();
 		Blocks::init();
 
