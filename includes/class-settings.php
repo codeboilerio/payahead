@@ -226,20 +226,20 @@ class Settings {
 				echo '</div><div class="payahead-grid">';
 				$open = true;
 				if ( '' !== $id ) {
-					do_action( 'woocommerce_settings_' . sanitize_title( $id ) ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook, fired where it would fire.
+					do_action( 'woocommerce_settings_' . sanitize_title( $id ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound, WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook, fired where it would fire.
 				}
 				continue;
 			}
 			if ( 'sectionend' === $type ) {
 				if ( '' !== $id ) {
-					do_action( 'woocommerce_settings_' . sanitize_title( $id ) . '_end' ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook.
+					do_action( 'woocommerce_settings_' . sanitize_title( $id ) . '_end' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound, WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook.
 				}
 				if ( $open ) {
 					echo '</div></section>';
 					$open = false;
 				}
 				if ( '' !== $id ) {
-					do_action( 'woocommerce_settings_' . sanitize_title( $id ) . '_after' ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook.
+					do_action( 'woocommerce_settings_' . sanitize_title( $id ) . '_after' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound, WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook.
 				}
 				continue;
 			}
