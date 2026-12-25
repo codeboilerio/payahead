@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the Payahead identity (2026-12-25): icons, wordpress.org banners, README banners, social preview.
+"""Draws the Payahead identity (2026-12-25): icons. Banners, README banners and the social preview: make_banner.py.
 
 Mark: a coin dropped halfway into a slot. The paid half sits above the slab, tilted 8 degrees as it falls; the half
 still to come is cut out of the slab as negative space. Ground mint #7CF0C0, ink #0B1F1A. Face: Sora (OFL).
@@ -90,13 +90,7 @@ def main():
     for s in (256, 128):
         big.resize((s, s), Image.LANCZOS).save(os.path.join(OUT_WPORG, f'icon-{s}x{s}.png'))
     tag = 'Pre-orders and deposits for WooCommerce'
-    shot(slot_banner(1544, 500, MINT, INK, INK, 132, tag, 34), 1544, 500, os.path.join(OUT_WPORG, 'banner-1544x500.png'))
-    # the small banner is set on its own: bigger name, no tagline
-    shot(slot_banner(772, 250, MINT, INK, INK, 78, None, 0), 772, 250, os.path.join(OUT_WPORG, 'banner-772x250.png'))
-    shot(slot_banner(1280, 640, MINT, INK, INK, 128, tag, 32, rk=0.27, ck=0.33), 1280, 640, os.path.join(ART, 'social-preview.png'))
-    shot(slot_banner(1200, 300, MINT, INK, INK, 86, tag, 22), 1200, 300, os.path.join(ART, 'banner-light.png'))
-    shot(slot_banner(1200, 300, INK, MINT, MINT, 86, tag, 22), 1200, 300, os.path.join(ART, 'banner-dark.png'))
-    for f in ('icon-256x256.png', 'icon-128x128.png', 'banner-1544x500.png', 'banner-772x250.png'):
+    for f in ('icon-256x256.png', 'icon-128x128.png'):
         shutil.copy(os.path.join(OUT_WPORG, f), os.path.join(ART, f))
 
 
