@@ -1,31 +1,32 @@
-# Payahead: brand sheet
+# Payahead: brand sheet (2026-12-25)
 
-A Codeboiler plugin for WooCommerce (pre-orders and deposits). Everything here is drawn by `art/src/make_art.py` (headless Chrome, Inter).
+A Codeboiler plugin for WooCommerce (pre-orders and deposits). Everything here is drawn by `art/src/make_art.py`
+(headless Chrome, Sora). The idea and the alternatives are in `src/CONCEPT.md`.
 
 ## The mark
-A white release-date calendar card: indigo head with two binding rings, a grid of date dots with the release day
-ringed and filled teal, and a deposit bar that is part paid (teal) and part balance. A teal disc with a forward
-arrow on the bottom-right corner stands for "pay ahead". Flat, no text, readable at 32 px.
+A coin dropped halfway into a slot: the paid half above the slab, tilted 8°, and the half still to come cut out of
+the slab. Vector: `src/logo.svg` (256 viewBox, one colour). The same mark is used for Payahead Pro.
 
 | File | Use |
 |---|---|
 | `icon.png` (512) | GitHub, codeboiler.io, Pro add-on |
-| `icon-256x256.png`, `icon-128x128.png` | wordpress.org `assets/` icons |
+| `icon-256x256.png`, `icon-128x128.png` | wordpress.org `assets/` icons (downscaled from the 512) |
 | `banner-1544x500.png`, `banner-772x250.png` | wordpress.org `assets/` plugin header |
-| `icon-dark.png` / `icon-light.png` | 512 variants for dark and light web sections |
 | `banner-light.png` / `banner-dark.png` | README header, 1200x300 |
 | `social-preview.png` | GitHub social preview, 1280x640 |
-| `src/icon.svg`, `src/mark-on-*.svg` | Vector mark |
 
 ## Colours
 | Role | Hex |
 |---|---|
-| Tile (navy) | `#16215C` |
-| Indigo (Codeboiler) | `#5B5BE9` |
-| Teal (Codeboiler) | `#27B9CD` |
-| Rules / idle swatch | `#C9CEE6` |
-| Light ground / dark ground | `#F4F6FC` / `#0C1238` |
-| Ink / muted on light / muted on dark | `#0E1433` / `#454C6B` / `#AEB5D6` |
+| Ground (mint) | `#7CF0C0` |
+| Ink | `#0B1F1A` |
 
-No brown, tan, orange or red. No gradients or shadows on the mark. No WooCommerce or WordPress logo anywhere
-(trademark). Credit line: "by Codeboiler"; never the founder's name.
+The dark banner swaps them. Solid fills only.
+
+## Type
+Sora (OFL, `src/Sora-OFL.txt`), weight 700 for the name and 400 for the tagline. Codeboiler appears only as the
+small "by Codeboiler" line.
+
+## Don'ts
+No brown, tan, orange or red. No gradients, shadows or glows. No WordPress, WooCommerce or other marks. No clock
+or calendar.

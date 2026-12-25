@@ -1,139 +1,110 @@
 #!/usr/bin/env python3
-"""Draws the Payahead identity: icons, wordpress.org banners and icons, README banners (light, dark), social preview.
+"""Draws the Payahead identity (2026-12-25): icons, wordpress.org banners, README banners, social preview.
 
-Mark: a white release-date calendar card (indigo head, binding rings, date dots with the release day ringed in
-teal) over a part-paid deposit bar; a teal disc with a forward arrow on the bottom-right corner is "pay ahead".
-Rendered with headless Chrome so the SVG and Inter come out exactly. Run: python3 art/src/make_art.py
-Palette and rules: art/BRAND.md. No brown: every colour is a solid navy, indigo, teal or neutral.
+Mark: a coin dropped halfway into a slot. The paid half sits above the slab, tilted 8 degrees as it falls; the half
+still to come is cut out of the slab as negative space. Ground mint #7CF0C0, ink #0B1F1A. Face: Sora (OFL).
+Rendered with headless Chrome. Run: python3 art/src/make_art.py   Rules: art/BRAND.md. No brown.
 """
-import os
-import shutil
-import subprocess
-import tempfile
+import os, subprocess, tempfile, shutil
 
-ART = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONT = os.path.join(ART, 'src', 'InterVariable.woff2')
+SRC = os.path.dirname(os.path.abspath(__file__))
+ART = os.path.dirname(SRC)
+OUT_WPORG = os.path.normpath(os.path.join(ART, '..', '..', '..', 'submission', 'assets'))
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-
-NAVY, INDIGO, TEAL, WHITE = '#16215C', '#5B5BE9', '#27B9CD', '#FFFFFF'
-LIGHT_BG, DARK_BG, INK, MUTED_L, MUTED_D = '#F4F6FC', '#0C1238', '#0E1433', '#454C6B', '#AEB5D6'
-LINE = '#C9CEE6'
-
-NAME = 'Payahead'
-TAGLINE = 'Pre-orders and deposits for WooCommerce.'
-SUB = 'Release dates, pay now or on release, deposits and balances.'
+FONT = os.path.join(SRC, 'Sora-Variable.ttf')
+MINT, INK, WHITE = '#7CF0C0', '#0B1F1A', '#FFFFFF'
 
 
-def mark(bg=None, size=512, card=WHITE, rule=LINE):
-    """A release-date calendar card with a part-paid bar, and a teal "pay ahead" arrow disc. 512 viewBox."""
-    rect = f'<rect width="512" height="512" fill="{bg}"/>' if bg else ''
-    x, y, w, h = 92, 120, 328, 300
-    card_el = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="36" fill="{card}"/>'
-               f'<path d="M{x} {y+36} a36 36 0 0 1 36 -36 h{w-72} a36 36 0 0 1 36 36 v40 h-{w} z" fill="{INDIGO}"/>')
-    # Binding rings on the calendar head.
-    rings = ''.join(f'<rect x="{x+cx-9}" y="{y-26}" width="18" height="52" rx="9" fill="{NAVY if bg else INK}" '
-                    f'stroke="{card}" stroke-width="6"/>' for cx in (86, 242))
-    # Date grid: 3 rows x 4 dots, release day ringed and filled teal.
-    grid = ''
-    for r in range(2):
-        for c in range(4):
-            gx, gy = x + 66 + c * 66, y + 124 + r * 58
-            if (r, c) == (1, 2):
-                grid += (f'<circle cx="{gx}" cy="{gy}" r="27" fill="none" stroke="{NAVY}" stroke-width="6"/>'
-                         f'<circle cx="{gx}" cy="{gy}" r="17" fill="{TEAL}"/>')
-            else:
-                grid += f'<circle cx="{gx}" cy="{gy}" r="14" fill="{rule}"/>'
-    # Deposit bar: part paid (teal) and balance (rule).
-    by = y + 244
-    bar = (f'<rect x="{x+38}" y="{by-15}" width="{w-76}" height="30" rx="15" fill="{rule}"/>'
-           f'<rect x="{x+38}" y="{by-15}" width="{(w-76)*0.42:.0f}" height="30" rx="15" fill="{TEAL}"/>')
-    # Pay-ahead disc: teal circle with a forward arrow, cut out of the background.
-    cx, cy = x + w - 6, y + h - 6
-    disc = (f'<circle cx="{cx}" cy="{cy}" r="66" fill="{bg}"/>' if bg else '') + \
-           (f'<circle cx="{cx}" cy="{cy}" r="54" fill="{TEAL}"/>'
-            f'<path d="M{cx-24} {cy} H{cx+22} M{cx+4} {cy-20} L{cx+24} {cy} L{cx+4} {cy+20}" fill="none" '
-            f'stroke="{WHITE}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="{size}" height="{size}">{rect}'
-            f'{card_el}{rings}{grid}{bar}{disc}</svg>')
+def mark(fill, x, y, size, rot=-8):
+    """The mark (256 viewBox) placed at x,y and scaled to size px."""
+    s = size / 256
+    return (f'<g transform="translate({x} {y}) scale({s})" fill="{fill}">'
+            f'<path transform="rotate({rot} 128 118)" d="M68 118A60 60 0 0 1 188 118Z"/>'
+            '<path fill-rule="evenodd" d="M32 136H224V200Q224 224 200 224H56Q32 224 32 200Z '
+            'M62 136A66 66 0 0 0 194 136Z"/></g>')
 
 
-def tile(size, radius):
-    return (f'<div style="width:{size}px;height:{size}px;border-radius:{radius}px;overflow:hidden;flex:none">'
-            f'{mark(NAVY, size)}</div>')
+def page(w, h, body):
+    return f'''<!doctype html><html><head><style>
+@font-face{{font-family:Sora;src:url("file://{FONT}");font-weight:100 800}}
+html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
+svg text{{font-family:Sora}}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg></body></html>'''
 
 
-def page(w, h, bg, body):
-    return f'''<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{{font-family:Inter;src:url("file://{FONT}") format("woff2");font-weight:100 900}}
-html,body{{margin:0;width:{w}px;height:{h}px;background:{bg};font-family:Inter,sans-serif;overflow:hidden}}
-svg{{display:block}}
-</style></head><body>{body}</body></html>'''
-
-
-def readme_banner(dark):
-    fg, muted, bg = (WHITE, MUTED_D, DARK_BG) if dark else (INK, MUTED_L, LIGHT_BG)
-    return page(1200, 300, bg, f'''
-<div style="display:flex;align-items:center;gap:44px;height:300px;padding:0 72px;box-sizing:border-box">
-  {tile(168, 38)}
-  <div>
-    <div style="font-size:64px;font-weight:700;letter-spacing:-2px;color:{fg};line-height:1">{NAME}</div>
-    <div style="font-size:28px;font-weight:550;color:{fg};margin-top:18px;letter-spacing:-0.3px">{TAGLINE}</div>
-    <div style="font-size:22px;font-weight:450;color:{muted};margin-top:10px">{SUB}</div>
-  </div>
-</div>''')
-
-
-def wporg_banner(scale):
-    """wordpress.org plugin header: 1544x500 (scale 2) or 772x250 (scale 1). Dark navy ground, white type."""
-    w, h, s = 772 * scale, 250 * scale, scale
-    return page(w, h, DARK_BG, f'''
-<div style="display:flex;align-items:center;gap:{34*s}px;height:{h}px;padding:0 {56*s}px;box-sizing:border-box">
-  {tile(150 * s, 34 * s)}
-  <div>
-    <div style="font-size:{58*s}px;font-weight:700;letter-spacing:{-1.8*s}px;color:{WHITE};line-height:1">{NAME}</div>
-    <div style="font-size:{23*s}px;font-weight:600;color:{WHITE};margin-top:{14*s}px;letter-spacing:{-0.3*s}px">Pre-orders &amp; deposits</div>
-    <div style="font-size:{18*s}px;font-weight:450;color:{MUTED_D};margin-top:{8*s}px">Release dates, deposits and balance payments.</div>
-  </div>
-</div>''')
-
-
-def social():
-    return page(1280, 640, DARK_BG, f'''
-<div style="display:flex;flex-direction:column;justify-content:center;height:640px;padding:0 96px;box-sizing:border-box">
-  <div style="display:flex;align-items:center;gap:44px">
-    {tile(200, 46)}
-    <div style="font-size:112px;font-weight:700;letter-spacing:-3.5px;color:{WHITE};line-height:1">{NAME}</div>
-  </div>
-  <div style="font-size:40px;font-weight:600;color:{WHITE};margin-top:56px;letter-spacing:-0.7px">{TAGLINE}</div>
-  <div style="font-size:30px;font-weight:450;color:{MUTED_D};margin-top:16px">{SUB}</div>
-  <div style="display:flex;gap:28px;margin-top:44px;font-size:24px;font-weight:600">
-    <span style="color:{WHITE}">Free plugin on wordpress.org · Pro add-on</span><span style="color:{MUTED_D}">by Codeboiler</span></div>
-</div>''')
-
-
-def render(html, out, w, h):
+def shot(html, w, h, out):
+    if os.path.exists(out):
+        os.remove(out)
     d = tempfile.mkdtemp()
-    try:
-        src = os.path.join(d, 'p.html')
-        with open(src, 'w') as f:
-            f.write(html)
-        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-                        f'--user-data-dir={os.path.join(d, "profile")}', f'--window-size={w},{h}',
-                        f'--screenshot={out}', 'file://' + src], check=True, capture_output=True)
-    finally:
-        shutil.rmtree(d, ignore_errors=True)
+    f = os.path.join(d, 'p.html')
+    open(f, 'w').write(html)
+    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                    f'--window-size={w},{h}', '--virtual-time-budget=3000', f'--screenshot={out}', 'file://' + f],
+                   capture_output=True)
+    shutil.rmtree(d)
+    if not os.path.exists(out) or os.path.getsize(out) == 0:  # Chrome can exit 2 after writing the file
+        raise SystemExit(f'render failed: {out}')
+
+
+def icon(size):
+    """Mint tile, ink mark inside the central ~72%, nudged up to the optical centre."""
+    m = size * 0.78
+    return page(size, size, f'<rect width="{size}" height="{size}" fill="{MINT}"/>'
+                + mark(INK, (size - m) / 2, (size - m) / 2 - size * 0.04, m))
+
+
+def slot_banner(w, h, ground, ink, coin, name_size, tag, tag_size, maker=True, rk=0.40, ck=0.78):
+    """A slot runs the full width; the big coin drops into it on the right, cropped by the bottom edge.
+    Tick marks along the slot, like a rule, count the instalments still to come."""
+    sy = h * 0.58                       # slot line
+    r = h * rk                        # coin radius
+    cx = w - h * ck
+    sh = max(6, h * 0.035)              # slot thickness
+    g = []
+    g.append(f'<rect width="{w}" height="{h}" fill="{ground}"/>')
+    # paid half: above the slot, tilted as it falls
+    g.append(f'<path transform="rotate(-8 {cx} {sy - sh*2.4})" d="M{cx - r} {sy - sh*2.4}A{r} {r} 0 0 1 {cx + r} {sy - sh*2.4}Z" fill="{coin}"/>')
+    # the slot, broken where the coin passes
+    gap = r + sh * 2.2
+    g.append(f'<rect x="0" y="{sy}" width="{cx - gap}" height="{sh}" fill="{ink}"/>')
+    g.append(f'<rect x="{cx + gap}" y="{sy}" width="{w - cx - gap}" height="{sh}" fill="{ink}"/>')
+    # half still to come: outline below the slot, cropped by the edge
+    sw = sh
+    g.append(f'<path d="M{cx - r + sw/2} {sy + sh * 2.4}A{r - sw/2} {r - sw/2} 0 0 0 {cx + r - sw/2} {sy + sh * 2.4}" '
+             f'fill="none" stroke="{coin}" stroke-width="{sw}" stroke-dasharray="{sw*2.6} {sw*1.6}"/>')
+    # ticks on the slot, left of the coin, irregular on purpose (hand-set, not a grid)
+    x, step, i = h * 0.16, h * 0.11, 0
+    while x < cx - gap - step:
+        th = sh * (3.2 if i % 4 == 0 else 1.8)
+        g.append(f'<rect x="{x:.1f}" y="{sy - th:.1f}" width="{max(2, sh*0.45):.1f}" height="{th:.1f}" fill="{ink}"/>')
+        x += step * (1 + (0.12 if i % 3 == 1 else 0)); i += 1
+    lx = h * 0.16
+    g.append(f'<text x="{lx}" y="{sy - h*0.14}" font-size="{name_size}" font-weight="700" letter-spacing="-{name_size*0.03}" fill="{ink}">Payahead</text>')
+    if tag:
+        g.append(f'<text x="{lx}" y="{sy + sh + tag_size*1.9}" font-size="{tag_size}" font-weight="400" fill="{ink}">{tag}</text>')
+    if maker:
+        ms = max(11, h * 0.034)
+        g.append(f'<text x="{lx}" y="{h - h*0.07}" font-size="{ms}" font-weight="500" letter-spacing="{ms*0.08}" fill="{ink}" opacity="1">by Codeboiler</text>')
+    return page(w, h, ''.join(g))
+
+
+def main():
+    os.makedirs(OUT_WPORG, exist_ok=True)
+    shot(icon(512), 512, 512, os.path.join(ART, 'icon.png'))
+    from PIL import Image  # Chrome has a minimum window size: draw at 512, resample down
+    big = Image.open(os.path.join(ART, 'icon.png')).convert('RGB')
+    for s in (256, 128):
+        big.resize((s, s), Image.LANCZOS).save(os.path.join(OUT_WPORG, f'icon-{s}x{s}.png'))
+    tag = 'Pre-orders and deposits for WooCommerce'
+    shot(slot_banner(1544, 500, MINT, INK, INK, 132, tag, 34), 1544, 500, os.path.join(OUT_WPORG, 'banner-1544x500.png'))
+    # the small banner is set on its own: bigger name, no tagline, no ticks crowding it
+    shot(slot_banner(772, 250, MINT, INK, INK, 78, None, 0), 772, 250, os.path.join(OUT_WPORG, 'banner-772x250.png'))
+    shot(slot_banner(1280, 640, MINT, INK, INK, 128, tag, 32, rk=0.27, ck=0.40), 1280, 640, os.path.join(ART, 'social-preview.png'))
+    shot(slot_banner(1200, 300, MINT, INK, INK, 86, tag, 22), 1200, 300, os.path.join(ART, 'banner-light.png'))
+    shot(slot_banner(1200, 300, INK, MINT, MINT, 86, tag, 22), 1200, 300, os.path.join(ART, 'banner-dark.png'))
+    for f in ('icon-256x256.png', 'icon-128x128.png', 'banner-1544x500.png', 'banner-772x250.png'):
+        shutil.copy(os.path.join(OUT_WPORG, f), os.path.join(ART, f))
 
 
 if __name__ == '__main__':
-    for name, svg in (('icon.svg', mark(NAVY)), ('mark-on-light.svg', mark(None)), ('mark-on-dark.svg', mark(None))):
-        with open(os.path.join(ART, 'src', name), 'w') as f:
-            f.write(svg)
-    for size, name in ((512, 'icon.png'), (256, 'icon-256x256.png'), (128, 'icon-128x128.png')):
-        render(page(size, size, NAVY, mark(NAVY, size)), os.path.join(ART, name), size, size)
-    render(page(512, 512, DARK_BG, mark(DARK_BG)), os.path.join(ART, 'icon-dark.png'), 512, 512)
-    render(page(512, 512, LIGHT_BG, mark(LIGHT_BG)), os.path.join(ART, 'icon-light.png'), 512, 512)
-    render(wporg_banner(2), os.path.join(ART, 'banner-1544x500.png'), 1544, 500)
-    render(wporg_banner(1), os.path.join(ART, 'banner-772x250.png'), 772, 250)
-    render(readme_banner(False), os.path.join(ART, 'banner-light.png'), 1200, 300)
-    render(readme_banner(True), os.path.join(ART, 'banner-dark.png'), 1200, 300)
-    render(social(), os.path.join(ART, 'social-preview.png'), 1280, 640)
+    main()
