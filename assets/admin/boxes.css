@@ -1,31 +1,47 @@
-/* Payahead boxes inside WooCommerce screens: the product tab panel and the order meta box.
-   Scoped to our own ids so nothing outside our box changes. WooCommerce's panel CSS floats labels, sets inputs to
-   50% width and pads them with selectors up to (0,3,1); the id here outranks those inside our box only.
-   Colours come from the kit's --cb-* tokens. */
+/* Payahead boxes inside WordPress and WooCommerce screens: the product tab, variation panels, category fields, our
+   settings section and the order box. Every rule is scoped to our own .cb.payahead-box, so nothing outside our boxes
+   changes. WooCommerce floats labels, sets inputs to 50% width and pads them with selectors up to (1,2,1); the
+   #wpbody prefix (1,3,0) outranks those inside our boxes only. Colours come from the kit's --cb-* tokens. */
+
+/* Fields: undo the screen's own form styles inside our box. */
+#wpbody .cb.payahead-box label { float: none; display: block; width: auto; margin: 0; padding: 0; line-height: 18px; }
+#wpbody .cb.payahead-box .cb-switch, #wpbody .cb.payahead-box .cb-check { display: inline-flex; line-height: 20px; }
+#wpbody .cb.payahead-box .cb-input, #wpbody .cb.payahead-box .cb-native-select, #wpbody .cb.payahead-box .cb-textarea {
+  float: none; width: 100%; max-width: none; margin: 0; padding: 0 var(--cb-4) 0 var(--cb-3); }
+#wpbody .cb.payahead-box .cb-native-select { padding-right: 44px; }
+#wpbody .cb.payahead-box .cb-hint { margin: 0; padding: 0; clear: none; float: none; font-size: var(--cb-fs-xs); line-height: 16px; }
+#wpbody .cb.payahead-box p { margin: 0; padding: 0; }
+#wpbody .cb.payahead-box .cb-switch input { float: none; width: 44px; height: 24px; margin: 0; padding: 0; }
+#wpbody .cb.payahead-box .cb-check input { float: none; width: 18px; margin: 0; padding: 0; }
+#wpbody .cb.payahead-box .cb-h2, #wpbody .cb.payahead-box .cb-h3 { margin: 0; padding: 0; }
+
+/* Two columns at most, one on narrow screens, so every value shows in full. */
+.payahead-box .payahead-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cb-4) var(--cb-5); max-width: 720px; }
+.payahead-box .payahead-wide { grid-column: 1 / -1; }
+@media (max-width: 782px) { .payahead-box .payahead-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Product tab. */
 #payahead_product_data .payahead-box { padding: var(--cb-5) var(--cb-5) var(--cb-6); display: flex; flex-direction: column; gap: var(--cb-6); }
 #payahead_product_data .payahead-group { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--cb-4); }
 #payahead_product_data .payahead-group + .payahead-group { padding-top: var(--cb-6); border-top: 1px solid var(--cb-line); }
-#payahead_product_data .payahead-group.hidden, #payahead_product_data .payahead-group[style*="none"] { display: none; }
-#payahead_product_data .payahead-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--cb-4) var(--cb-5); max-width: 760px; }
-#payahead_product_data .payahead-wide { grid-column: 1 / -1; }
-#payahead_product_data .cb-h3 { margin: 0; padding: 0; }
 
-#payahead_product_data .cb label, #payahead-order .cb label { float: none; width: auto; margin: 0; padding: 0; line-height: 18px; }
-#payahead_product_data .cb .cb-switch, #payahead_product_data .cb .cb-check, #payahead-order .cb .cb-switch, #payahead-order .cb .cb-check { line-height: 20px; }
-#payahead_product_data .cb .cb-input, #payahead_product_data .cb .cb-native-select, #payahead_product_data .cb .cb-textarea,
-#payahead-order .cb .cb-input, #payahead-order .cb .cb-native-select, #payahead-order .cb .cb-textarea {
-  float: none; width: 100%; max-width: none; margin: 0; padding: 0 var(--cb-4) 0 var(--cb-3); }
-#payahead_product_data .cb .cb-native-select, #payahead-order .cb .cb-native-select { padding-right: 44px; }
-#payahead_product_data .cb .cb-hint, #payahead-order .cb .cb-hint { margin: 0; padding: 0; clear: none; float: none; font-size: var(--cb-fs-xs); line-height: 16px; }
-#payahead_product_data .cb p { margin: 0; padding: 0; }
-#payahead_product_data .cb .cb-switch input, #payahead-order .cb .cb-switch input { float: none; width: 44px; height: 24px; margin: 0; padding: 0; }
-#payahead_product_data .cb .cb-check input, #payahead-order .cb .cb-check input { float: none; width: 18px; margin: 0; padding: 0; }
+/* Variation panel. */
+.woocommerce_variation .payahead-variation { clear: both; display: flex; flex-direction: column; gap: var(--cb-4); margin: var(--cb-3) 0 0; padding: var(--cb-4) 0 var(--cb-2); border-top: 1px solid var(--cb-line); }
+
+/* Product category fields. */
+.payahead-cat-field .payahead-cat { max-width: 720px; }
+.payahead-cat-field .payahead-cat .payahead-grid { max-width: none; }
+
+/* Our section of WooCommerce → Settings → Products. */
+.payahead-settings { max-width: 880px; margin: var(--cb-4) 0 var(--cb-6); }
+.payahead-settings .payahead-group { display: flex; flex-direction: column; gap: var(--cb-5); }
+.payahead-settings .payahead-group .cb-muted { margin-top: var(--cb-1); max-width: 65ch; }
+.payahead-settings .form-table { margin: 0; }
 
 /* Order box: a narrow side column. */
 #payahead-order .payahead-order { display: flex; flex-direction: column; gap: var(--cb-3); margin: 0 -2px; font-size: var(--cb-fs-sm); line-height: 20px; }
-#payahead-order .cb-h3 { margin: var(--cb-2) 0 0; padding: 0; font-size: var(--cb-fs-body); }
+#payahead-order .cb-h3 { margin: var(--cb-2) 0 0; font-size: var(--cb-fs-body); }
 #payahead-order .cb-h3:first-child { margin-top: 0; }
-#payahead-order .payahead-line { margin: 0; }
 #payahead-order .payahead-items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--cb-1); }
 #payahead-order .payahead-sums { display: grid; grid-template-columns: 1fr auto; margin: 0; border: 1px solid var(--cb-line); border-radius: var(--cb-r-ctl); overflow: hidden; }
 #payahead-order .payahead-sums > dt, #payahead-order .payahead-sums > dd { margin: 0; padding: var(--cb-2) var(--cb-3); border-top: 1px solid var(--cb-line); }

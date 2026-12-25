@@ -22,6 +22,8 @@ class Settings {
 	public static function init() {
 		add_filter( 'woocommerce_get_sections_products', array( __CLASS__, 'section' ) );
 		add_filter( 'woocommerce_get_settings_products', array( __CLASS__, 'settings' ), 10, 2 );
+		add_filter( 'woocommerce_get_settings_products', array( __CLASS__, 'kit_output' ), 1000, 2 );
+		add_action( 'woocommerce_admin_field_payahead_kit_section', array( __CLASS__, 'render' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( PAYAHEAD_FILE ), array( __CLASS__, 'links' ), 20 );
 	}
 
@@ -180,6 +182,117 @@ class Settings {
 		 * @param array $fields WooCommerce settings fields.
 		 */
 		return apply_filters( 'payahead_settings_fields', $fields );
+	}
+
+	/**
+	 * While WooCommerce draws our section (and only then), hand it one field that draws every field with the kit.
+	 * Saving still reads the real fields, so option names, checkbox yes/no and select checks are WooCommerce's.
+	 *
+	 * @param array  $settings Settings.
+	 * @param string $current  Current section.
+	 * @return array
+	 */
+	public static function kit_output( $settings, $current ) {
+		if ( self::SECTION !== $current || ! doing_action( 'woocommerce_settings_products' ) ) {
+			return $settings;
+		}
+		return array(
+			array(
+				'type'   => 'payahead_kit_section',
+				'id'     => 'payahead_kit_section',
+				'fields' => $settings,
+			),
+		);
+	}
+
+	/**
+	 * Our section, drawn with the kit inside a .cb box. WooCommerce's tabs, form and Save button stay its own.
+	 *
+	 * @param array $field The kit section field.
+	 */
+	public static function render( $field ) {
+		$fields = isset( $field['fields'] ) ? (array) $field['fields'] : array();
+		echo '<div class="cb payahead-box payahead-settings" data-theme="light"><div class="cb-stack">';
+		$open = false;
+		foreach ( $fields as $f ) {
+			$type = isset( $f['type'] ) ? $f['type'] : 'text';
+			$id   = isset( $f['id'] ) ? $f['id'] : '';
+			$desc = isset( $f['desc'] ) ? wp_strip_all_tags( $f['desc'] ) : '';
+			if ( 'title' === $type ) {
+				echo '<section class="cb-card payahead-group"><div><h2 class="cb-h2">' . esc_html( isset( $f['title'] ) ? $f['title'] : '' ) . '</h2>';
+				if ( '' !== $desc ) {
+					echo '<p class="cb-muted">' . esc_html( $desc ) . '</p>';
+				}
+				echo '</div><div class="payahead-grid">';
+				$open = true;
+				if ( '' !== $id ) {
+					do_action( 'woocommerce_settings_' . sanitize_title( $id ) ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook, fired where it would fire.
+				}
+				continue;
+			}
+			if ( 'sectionend' === $type ) {
+				if ( '' !== $id ) {
+					do_action( 'woocommerce_settings_' . sanitize_title( $id ) . '_end' ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook.
+				}
+				if ( $open ) {
+					echo '</div></section>';
+					$open = false;
+				}
+				if ( '' !== $id ) {
+					do_action( 'woocommerce_settings_' . sanitize_title( $id ) . '_after' ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WooCommerce's own hook.
+				}
+				continue;
+			}
+			$label   = isset( $f['title'] ) ? $f['title'] : '';
+			$default = isset( $f['default'] ) ? $f['default'] : '';
+			$value   = get_option( $id, $default );
+			if ( 'checkbox' === $type ) {
+				Kit::toggle(
+					array(
+						'id'      => $id,
+						'label'   => $label,
+						'hint'    => $desc,
+						'checked' => 'yes' === $value,
+						'class'   => 'payahead-wide',
+					)
+				);
+			} elseif ( 'select' === $type ) {
+				$options = isset( $f['options'] ) ? (array) $f['options'] : array();
+				$longest = $options ? max( array_map( 'mb_strlen', array_map( 'strval', $options ) ) ) : 0;
+				Kit::select(
+					array(
+						'id'      => $id,
+						'label'   => $label,
+						'options' => $options,
+						'value'   => $value,
+						'hint'    => $desc,
+						'class'   => $longest > 30 ? 'payahead-wide' : '', // Long options get the full row, so they show in full.
+					)
+				);
+			} elseif ( in_array( $type, array( 'text', 'number', 'email', 'password', 'url' ), true ) ) {
+				Kit::input(
+					array(
+						'id'          => $id,
+						'label'       => $label,
+						'type'        => $type,
+						'value'       => is_scalar( $value ) ? (string) $value : '',
+						'hint'        => $desc,
+						'placeholder' => isset( $f['placeholder'] ) ? $f['placeholder'] : '',
+						'attrs'       => isset( $f['custom_attributes'] ) ? (array) $f['custom_attributes'] : array(),
+						'class'       => isset( $f['css'] ) && false !== strpos( $f['css'], 'min-width' ) ? 'payahead-wide' : '',
+					)
+				);
+			} else {
+				// A field type we do not draw (added by another plugin): WooCommerce draws it.
+				echo '<div class="payahead-wide"><table class="form-table"><tbody>';
+				\WC_Admin_Settings::output_fields( array( $f ) );
+				echo '</tbody></table></div>';
+			}
+		}
+		if ( $open ) {
+			echo '</div></section>';
+		}
+		echo '</div></div>';
 	}
 
 	/**

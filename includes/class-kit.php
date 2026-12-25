@@ -38,6 +38,14 @@ class Kit {
 		if ( ! $screen ) {
 			return;
 		}
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only screen check.
+		$settings = 'woocommerce_page_wc-settings' === $screen->id && isset( $_GET['tab'], $_GET['section'] ) && 'products' === $_GET['tab'] && Settings::SECTION === $_GET['section'];
+		// phpcs:enable
+		if ( $settings || 'edit-product_cat' === $screen->id ) {
+			self::enqueue();
+			wp_enqueue_style( 'payahead-boxes', PAYAHEAD_URL . 'assets/admin/boxes.css', array( 'payahead-cb-ui' ), PAYAHEAD_VERSION );
+			return;
+		}
 		$order_screen = function_exists( 'wc_get_page_screen_id' ) ? wc_get_page_screen_id( 'shop-order' ) : 'shop_order';
 		$product      = 'product' === $screen->id;
 		$order        = in_array( $screen->id, array( $order_screen, 'shop_order' ), true );
