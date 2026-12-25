@@ -24,7 +24,7 @@ define( 'PAYAHEAD_FILE', __FILE__ );
 define( 'PAYAHEAD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PAYAHEAD_URL', plugin_dir_url( __FILE__ ) );
 
-foreach ( array( 'money', 'deposits', 'preorders', 'settings', 'product-fields', 'frontend', 'cart', 'statuses', 'orders', 'balance', 'release', 'emails', 'order-admin', 'overview', 'blocks', 'plugin' ) as $payahead_part ) {
+foreach ( array( 'money', 'deposits', 'preorders', 'settings', 'product-fields', 'frontend', 'cart', 'statuses', 'orders', 'balance', 'release', 'emails', 'order-admin', 'kit', 'overview', 'blocks', 'plugin' ) as $payahead_part ) {
 	require_once PAYAHEAD_DIR . 'includes/class-' . $payahead_part . '.php';
 }
 unset( $payahead_part );

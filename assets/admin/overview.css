@@ -6,3 +6,10 @@
 .payahead-views a:focus-visible { outline: none; box-shadow: var(--cb-ring); border-radius: 4px; }
 .payahead-wrap .cb-table form { margin: 0; }
 .payahead-views .cb-count-badge { font-weight: 500; color: var(--cb-text-3); font-variant-numeric: tabular-nums; }
+.payahead-wrap .cb-pagehead { margin-bottom: 0; }
+.payahead-wrap .cb-pagehead .cb-h1 { margin-top: var(--cb-1); }
+.payahead-support { margin: 0; font-size: var(--cb-fs-sm); }
+.payahead-licence { display: flex; flex-direction: column; gap: var(--cb-4); max-width: 640px; }
+.payahead-licence .cb-dl { margin: 0; }
+.payahead-licence .cb-row { margin: 0; }
+.payahead-licence .cb-hint { margin: 0; }

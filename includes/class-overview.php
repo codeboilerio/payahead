@@ -50,7 +50,7 @@ class Overview {
 		if ( $hook !== self::$hook ) {
 			return;
 		}
-		wp_enqueue_style( 'payahead-cb-ui', PAYAHEAD_URL . 'assets/codeboiler-ui/codeboiler-ui.css', array(), '0.1.0' );
+		Kit::enqueue();
 		wp_enqueue_style( 'payahead-admin', PAYAHEAD_URL . 'assets/admin/overview.css', array( 'payahead-cb-ui' ), PAYAHEAD_VERSION );
 	}
 
@@ -197,12 +197,18 @@ class Overview {
 			$owed += Orders::remaining_display( $o );
 		}
 
-		echo '<div class="wrap payahead-wrap"><h1 class="wp-heading-inline">' . esc_html__( 'Pre-orders & deposits', 'payahead' ) . '</h1><hr class="wp-header-end">';
+		// WordPress moves admin notices to just after .wp-header-end, so it stays above our .cb box.
+		echo '<div class="wrap payahead-wrap"><hr class="wp-header-end">';
 		if ( null !== $released ) {
 			/* translators: %d: number of orders. */
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( 'Released. %d order moved on and its customer was emailed.', 'Released. %d orders moved on and their customers were emailed.', $released, 'payahead' ), $released ) ) . '</p></div>';
 		}
 		echo '<div class="cb" data-theme="light"><div class="cb-stack">';
+		self::header(
+			__( 'Pre-orders & deposits', 'payahead' ),
+			__( 'Products on pre-order, the orders waiting for them, and deposit balances still to collect.', 'payahead' ),
+			'<a class="cb-btn" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Put a product on pre-order', 'payahead' ) . '</a>'
+		);
 
 		echo '<div class="cb-stats">';
 		self::stat( __( 'Products on pre-order', 'payahead' ), number_format_i18n( count( $products ) ) );
@@ -221,7 +227,31 @@ class Overview {
 		} else {
 			self::balances_table( $balances );
 		}
+		self::support();
 		echo '</div></div></div>';
+	}
+
+	/**
+	 * Kit page header: { Payahead } label, title, one-line description, main action on the right.
+	 * Public so Payahead Pro draws its screens the same way.
+	 *
+	 * @param string $title  Page title.
+	 * @param string $desc   One-line description.
+	 * @param string $action Escaped HTML of the main action, or ''.
+	 */
+	public static function header( $title, $desc, $action = '' ) {
+		echo '<header class="cb-pagehead payahead-head"><div><span class="cb-eyebrow">Payahead</span><h1 class="cb-h1">' . esc_html( $title ) . '</h1><p>' . esc_html( $desc ) . '</p></div>';
+		if ( '' !== $action ) {
+			echo '<div class="cb-row">' . wp_kses_post( $action ) . '</div>';
+		}
+		echo '</header>';
+	}
+
+	/**
+	 * Support line at the foot of our screens.
+	 */
+	public static function support() {
+		echo '<p class="cb-muted payahead-support">' . esc_html__( 'Questions or a problem?', 'payahead' ) . ' <a href="mailto:support@codeboiler.io">' . esc_html__( 'Email Codeboiler support', 'payahead' ) . '</a></p>';
 	}
 
 	/**
@@ -244,7 +274,7 @@ class Overview {
 		if ( ! $products ) {
 			echo '<div class="cb-card"><div class="cb-empty"><h2 class="cb-h2">' . esc_html__( 'No products on pre-order', 'payahead' ) . '</h2>';
 			echo '<p>' . esc_html__( 'Open a product, go to the “Pre-order & deposit” tab in Product data, and tick Pre-order. For a variable product, tick it on the variation.', 'payahead' ) . '</p>';
-			echo '<div class="cb-row"><a class="cb-btn" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Go to products', 'payahead' ) . '</a></div></div></div>';
+			echo '<div class="cb-row"><a class="cb-btn cb-btn--secondary" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Go to products', 'payahead' ) . '</a></div></div></div>';
 			return;
 		}
 		echo '<div class="cb-table-wrap"><table class="cb-table cb-table--stack"><caption class="cb-sr">' . esc_html__( 'Products on pre-order', 'payahead' ) . '</caption><thead><tr>';
@@ -286,7 +316,7 @@ class Overview {
 		if ( ! $orders ) {
 			echo '<div class="cb-card"><div class="cb-empty"><h2 class="cb-h2">' . esc_html__( 'No balances to collect', 'payahead' ) . '</h2>';
 			echo '<p>' . esc_html__( 'Orders paid with a deposit show here until the balance is paid.', 'payahead' ) . '</p>';
-			echo '<div class="cb-row"><a class="cb-btn" href="' . esc_url( Settings::url() ) . '">' . esc_html__( 'Deposit settings', 'payahead' ) . '</a></div></div></div>';
+			echo '<div class="cb-row"><a class="cb-btn cb-btn--secondary" href="' . esc_url( Settings::url() ) . '">' . esc_html__( 'Deposit settings', 'payahead' ) . '</a></div></div></div>';
 			return;
 		}
 		echo '<div class="cb-table-wrap"><table class="cb-table cb-table--stack"><caption class="cb-sr">' . esc_html__( 'Orders with a balance', 'payahead' ) . '</caption><thead><tr>';

@@ -70,15 +70,27 @@ class Order_Admin {
 		if ( ! $order ) {
 			return;
 		}
+		// WordPress owns the meta box frame; our content (and Payahead Pro's, through the hook) sits in a .cb box.
+		echo '<div class="cb payahead-box payahead-order" data-theme="light">';
+		self::contents( $order );
+		echo '</div>';
+	}
+
+	/**
+	 * What the box shows.
+	 *
+	 * @param \WC_Order $order Order.
+	 */
+	private static function contents( $order ) {
 		$args = array( 'currency' => $order->get_currency() );
 
 		if ( Orders::is_payment_order( $order ) ) {
 			$parent = wc_get_order( (int) $order->get_meta( '_payahead_parent' ) );
-			echo '<p>' . esc_html__( 'This order is a payment request for:', 'payahead' ) . ' ';
+			echo '<p class="payahead-line">' . esc_html__( 'This order is a payment request for:', 'payahead' ) . ' ';
 			if ( $parent ) {
 				echo '<a href="' . esc_url( $parent->get_edit_order_url() ) . '">#' . esc_html( $parent->get_order_number() ) . '</a>';
 			}
-			echo '</p><p>' . esc_html__( 'Customer payment link:', 'payahead' ) . '<br><input type="text" readonly class="widefat" onfocus="this.select()" value="' . esc_attr( $order->get_checkout_payment_url() ) . '" aria-label="' . esc_attr__( 'Customer payment link', 'payahead' ) . '"></p>';
+			echo '</p><div class="cb-field"><label class="cb-label" for="payahead-pay-link">' . esc_html__( 'Customer payment link', 'payahead' ) . '</label><input type="text" readonly class="cb-input" id="payahead-pay-link" onfocus="this.select()" value="' . esc_attr( $order->get_checkout_payment_url() ) . '"></div>';
 			return;
 		}
 
@@ -91,7 +103,7 @@ class Order_Admin {
 		}
 		if ( $preorders ) {
 			$any = true;
-			echo '<p><strong>' . esc_html__( 'Pre-order', 'payahead' ) . '</strong></p><ul style="margin:0 0 8px">';
+			echo '<h3 class="cb-h3">' . esc_html__( 'Pre-order', 'payahead' ) . '</h3><ul class="payahead-items">';
 			foreach ( $preorders as $item ) {
 				$ts  = absint( $item->get_meta( '_payahead_release' ) );
 				$rel = absint( $item->get_meta( '_payahead_released' ) );
@@ -109,7 +121,7 @@ class Order_Admin {
 			}
 			echo '</ul>';
 			if ( $order->has_status( Statuses::PREORDERED ) ) {
-				echo '<p><a class="button" href="' . esc_url( self::action_url( 'release', $order ) ) . '">' . esc_html__( 'Release this order now', 'payahead' ) . '</a></p>';
+				echo '<div class="cb-row"><a class="cb-btn cb-btn--secondary cb-btn--sm" href="' . esc_url( self::action_url( 'release', $order ) ) . '">' . esc_html__( 'Release this order now', 'payahead' ) . '</a></div>';
 			}
 		}
 
@@ -117,16 +129,16 @@ class Order_Admin {
 		if ( $balance > 0 ) {
 			$any  = true;
 			$left = Orders::remaining_ex( $order );
-			echo '<p><strong>' . esc_html__( 'Deposit', 'payahead' ) . '</strong></p>';
-			echo '<table class="widefat striped" style="margin-bottom:8px"><tbody>';
-			echo '<tr><td>' . esc_html__( 'Balance (before tax)', 'payahead' ) . '</td><td>' . wp_kses_post( wc_price( $balance, $args ) ) . '</td></tr>';
-			echo '<tr><td>' . esc_html__( 'Paid', 'payahead' ) . '</td><td>' . wp_kses_post( wc_price( $balance - $left, $args ) ) . '</td></tr>';
-			echo '<tr><td><strong>' . esc_html__( 'Left to pay', 'payahead' ) . '</strong></td><td><strong>' . wp_kses_post( wc_price( $left, $args ) ) . '</strong></td></tr>';
-			echo '</tbody></table>';
+			echo '<h3 class="cb-h3">' . esc_html__( 'Deposit', 'payahead' ) . '</h3>';
+			echo '<dl class="payahead-sums">';
+			echo '<dt>' . esc_html__( 'Balance (before tax)', 'payahead' ) . '</dt><dd>' . wp_kses_post( wc_price( $balance, $args ) ) . '</dd>';
+			echo '<dt>' . esc_html__( 'Paid', 'payahead' ) . '</dt><dd>' . wp_kses_post( wc_price( $balance - $left, $args ) ) . '</dd>';
+			echo '<dt class="is-total">' . esc_html__( 'Left to pay', 'payahead' ) . '</dt><dd class="is-total">' . wp_kses_post( wc_price( $left, $args ) ) . '</dd>';
+			echo '</dl>';
 
 			$children = Orders::payment_orders( $order );
 			if ( $children ) {
-				echo '<p>' . esc_html__( 'Payment requests:', 'payahead' ) . '</p><ul style="margin:0 0 8px">';
+				echo '<p class="payahead-line">' . esc_html__( 'Payment requests:', 'payahead' ) . '</p><ul class="payahead-items">';
 				foreach ( $children as $child ) {
 					echo '<li><a href="' . esc_url( $child->get_edit_order_url() ) . '">#' . esc_html( $child->get_order_number() ) . '</a> ' . wp_kses_post( wc_price( $child->get_total(), $args ) ) . ' – ' . esc_html( wc_get_order_status_name( $child->get_status() ) ) . '</li>';
 				}
@@ -134,10 +146,10 @@ class Order_Admin {
 			}
 			$open = Orders::open_payment_order( $order );
 			if ( $left > 0 && ! $open && $order->is_paid() ) {
-				echo '<p><a class="button button-primary" href="' . esc_url( self::action_url( 'request', $order ) ) . '">' . esc_html__( 'Request the balance', 'payahead' ) . '</a></p>';
-				echo '<p class="description">' . esc_html__( 'Creates a payment order for the balance and emails the customer a link to pay it.', 'payahead' ) . '</p>';
+				echo '<div class="cb-row"><a class="cb-btn cb-btn--sm" href="' . esc_url( self::action_url( 'request', $order ) ) . '">' . esc_html__( 'Request the balance', 'payahead' ) . '</a></div>';
+				echo '<p class="cb-hint">' . esc_html__( 'Creates a payment order for the balance and emails the customer a link to pay it.', 'payahead' ) . '</p>';
 			} elseif ( $open ) {
-				echo '<p><a class="button" href="' . esc_url( self::action_url( 'resend', $order ) ) . '">' . esc_html__( 'Email the payment link again', 'payahead' ) . '</a></p>';
+				echo '<div class="cb-row"><a class="cb-btn cb-btn--secondary cb-btn--sm" href="' . esc_url( self::action_url( 'resend', $order ) ) . '">' . esc_html__( 'Email the payment link again', 'payahead' ) . '</a></div>';
 			}
 		}
 
@@ -149,7 +161,7 @@ class Order_Admin {
 		do_action( 'payahead_order_box', $order );
 
 		if ( ! $any ) {
-			echo '<p class="description">' . esc_html__( 'No pre-order or deposit on this order.', 'payahead' ) . '</p>';
+			echo '<p class="cb-muted payahead-line">' . esc_html__( 'No pre-order or deposit on this order.', 'payahead' ) . '</p>';
 		}
 	}
 
