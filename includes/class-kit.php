@@ -53,10 +53,10 @@ class Kit {
 	 *
 	 * @param string $id    Input id.
 	 * @param string $label Label.
-	 * @param string $class Extra wrapper classes.
+	 * @param string $extra Extra wrapper classes.
 	 */
-	private static function open( $id, $label, $class = '' ) {
-		echo '<div class="cb-field payahead-field ' . esc_attr( $id . '_field ' . $class ) . '"><label class="cb-label" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+	private static function open( $id, $label, $extra = '' ) {
+		echo '<div class="cb-field payahead-field ' . esc_attr( $id . '_field ' . $extra ) . '"><label class="cb-label" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
 	}
 
 	/**
