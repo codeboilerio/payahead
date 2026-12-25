@@ -19,8 +19,7 @@ Concept sheet: `concepts/concepts.png` (greyscale; A, B, C built in SVG and test
 The paid half of the coin sits above the slab; the half still to come is cut out of the slab as negative space, so
 the mark shows both parts of the payment with two shapes. Cropped geometric: two arcs and a rounded slab, no text.
 
-**Human touch:** the coin is tilted 8° as it falls, and its chord no longer lines up with the slot. On the banners
-the slot runs the full width with hand-set tick marks of uneven spacing, like a rule marking what is still to pay.
+**Human touch:** the coin is tilted 8° as it falls, and its chord no longer lines up with the slot.
 
 ## Banner idea (canvas-design: "Half Measures")
 One long slot crosses the canvas. A large coin drops into it on the right: solid above, dashed outline below and

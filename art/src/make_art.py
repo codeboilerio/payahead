@@ -55,7 +55,7 @@ def icon(size):
 
 def slot_banner(w, h, ground, ink, coin, name_size, tag, tag_size, maker=True, rk=0.40, ck=0.78):
     """A slot runs the full width; the big coin drops into it on the right, cropped by the bottom edge.
-    Tick marks along the slot, like a rule, count the instalments still to come."""
+    """
     sy = h * 0.58                       # slot line
     r = h * rk                        # coin radius
     cx = w - h * ck
@@ -72,14 +72,8 @@ def slot_banner(w, h, ground, ink, coin, name_size, tag, tag_size, maker=True, r
     sw = sh
     g.append(f'<path d="M{cx - r + sw/2} {sy + sh * 2.4}A{r - sw/2} {r - sw/2} 0 0 0 {cx + r - sw/2} {sy + sh * 2.4}" '
              f'fill="none" stroke="{coin}" stroke-width="{sw}" stroke-dasharray="{sw*2.6} {sw*1.6}"/>')
-    # ticks on the slot, left of the coin, irregular on purpose (hand-set, not a grid)
-    x, step, i = h * 0.16, h * 0.11, 0
-    while x < cx - gap - step:
-        th = sh * (3.2 if i % 4 == 0 else 1.8)
-        g.append(f'<rect x="{x:.1f}" y="{sy - th:.1f}" width="{max(2, sh*0.45):.1f}" height="{th:.1f}" fill="{ink}"/>')
-        x += step * (1 + (0.12 if i % 3 == 1 else 0)); i += 1
     lx = h * 0.16
-    g.append(f'<text x="{lx}" y="{sy - h*0.14}" font-size="{name_size}" font-weight="700" letter-spacing="-{name_size*0.03}" fill="{ink}">Payahead</text>')
+    g.append(f'<text x="{lx}" y="{sy - name_size*0.36}" font-size="{name_size}" font-weight="700" letter-spacing="-{name_size*0.03}" fill="{ink}">Payahead</text>')
     if tag:
         g.append(f'<text x="{lx}" y="{sy + sh + tag_size*1.9}" font-size="{tag_size}" font-weight="400" fill="{ink}">{tag}</text>')
     if maker:
@@ -97,9 +91,9 @@ def main():
         big.resize((s, s), Image.LANCZOS).save(os.path.join(OUT_WPORG, f'icon-{s}x{s}.png'))
     tag = 'Pre-orders and deposits for WooCommerce'
     shot(slot_banner(1544, 500, MINT, INK, INK, 132, tag, 34), 1544, 500, os.path.join(OUT_WPORG, 'banner-1544x500.png'))
-    # the small banner is set on its own: bigger name, no tagline, no ticks crowding it
+    # the small banner is set on its own: bigger name, no tagline
     shot(slot_banner(772, 250, MINT, INK, INK, 78, None, 0), 772, 250, os.path.join(OUT_WPORG, 'banner-772x250.png'))
-    shot(slot_banner(1280, 640, MINT, INK, INK, 128, tag, 32, rk=0.27, ck=0.40), 1280, 640, os.path.join(ART, 'social-preview.png'))
+    shot(slot_banner(1280, 640, MINT, INK, INK, 128, tag, 32, rk=0.27, ck=0.33), 1280, 640, os.path.join(ART, 'social-preview.png'))
     shot(slot_banner(1200, 300, MINT, INK, INK, 86, tag, 22), 1200, 300, os.path.join(ART, 'banner-light.png'))
     shot(slot_banner(1200, 300, INK, MINT, MINT, 86, tag, 22), 1200, 300, os.path.join(ART, 'banner-dark.png'))
     for f in ('icon-256x256.png', 'icon-128x128.png', 'banner-1544x500.png', 'banner-772x250.png'):
