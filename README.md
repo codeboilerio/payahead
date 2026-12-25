@@ -13,8 +13,8 @@ block cart and checkout and with HPOS; emails go through WooCommerce's own email
 
 > **Status:** in development. Not released yet.
 
-The free plugin is complete on its own and will be published on wordpress.org. Payahead Pro is a separate add-on
-sold on [codeboiler.io](https://codeboiler.io): pay on release, balance due dates and reminders, payment plans in
+The free plugin is complete on its own and will be published on wordpress.org. Payahead Pro is a planned separate
+add-on: pay on release, balance due dates and reminders, payment plans in
 instalments, and a pay-balance link in My Account.
 
 ## Requirements

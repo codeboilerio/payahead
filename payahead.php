@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name:       Payahead – Pre-Orders & Deposits for WooCommerce
- * Plugin URI:        https://codeboiler.io/wordpress/payahead/
  * Description:       Take pre-orders with a release date or "when available", and take deposits instead of the full price. Pre-order and partly-paid order statuses, balance payment requests, and emails through WooCommerce.
  * Version:           0.1.0
  * Requires at least: 6.5

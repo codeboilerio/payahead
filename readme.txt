@@ -42,7 +42,7 @@ All emails use WooCommerce's email system: turn them on or off, change the subje
 
 **Payahead Pro**
 
-Payahead is complete on its own. [Payahead Pro](https://codeboiler.io/wordpress/payahead/) is a separate plugin for stores that need more: charge for a pre-order only on release, a due date and reminder emails for balances, payment plans in instalments, and a "Pay balance" button in My Account.
+Payahead is complete on its own. A separate add-on, Payahead Pro, is planned for stores that need more: charge for a pre-order only on release, a due date and reminder emails for balances, payment plans in instalments, and a "Pay balance" button in My Account.
 
 == Installation ==
 

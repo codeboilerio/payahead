@@ -190,9 +190,6 @@ class Settings {
 	 */
 	public static function links( $links ) {
 		$links[] = sprintf( '<a href="%1$s">%2$s</a>', esc_url( self::url() ), esc_html__( 'Settings', 'payahead' ) );
-		if ( ! class_exists( '\PayaheadPro\Plugin' ) ) {
-			$links[] = sprintf( '<a href="%1$s" target="_blank" rel="noopener">%2$s</a>', esc_url( 'https://codeboiler.io/wordpress/payahead/' ), esc_html__( 'Payahead Pro', 'payahead' ) );
-		}
 		return $links;
 	}
 }
