@@ -1,5 +1,5 @@
 === Payahead – Pre-Orders & Deposits for WooCommerce ===
-Contributors: codeboiler
+Contributors: codeboilerio
 Tags: pre-orders, deposits, partial payment, preorder, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
