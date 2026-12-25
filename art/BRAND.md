@@ -28,5 +28,8 @@ Sora (OFL, `src/Sora-OFL.txt`), weight 700 for the name and 400 for the tagline.
 small "by Codeboiler" line.
 
 ## Don'ts
-No brown, tan, orange or red. No gradients, shadows or glows. No WordPress, WooCommerce or other marks. No clock
-or calendar.
+No brown, tan, orange or red. No gradients, shadows or glows. No WordPress, WooCommerce or other marks. No clock. Calendars and tickets are allowed in banners, never in the icon.
+
+## Banners (approved 2026-12-25)
+`banner-1544x500.png`, `banner-772x250.png`: a ticket strip of days from "Deposit today" to the release day (an ink cell), the name one letter per day. Drawn by `src/make_banner.py`.
+Type: Big Shoulders Bold and IBM Plex Mono (OFL, `src/fonts/`, licences beside them). `art/` is never in the plugin zip (`.gitattributes` export-ignore).
